@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>رحلة التعافي | متابعة تعافي العصب الوركي</title>
+<meta name="description" content="تطبيق شخصي لمتابعة التعافي من انزلاق غضروفي وضغط العصب الوركي، يسجّل تقدمك اليومي ويولّد تقريراً طبياً جاهزاً للطباعة.">
+<meta name="theme-color" content="#0f766e">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="رحلة التعافي">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f766e'/%3E%3Cpath d='M12 55 L30 55 L38 32 L50 74 L60 42 L67 55 L88 55' stroke='white' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230f766e'/%3E%3Cpath d='M12 55 L30 55 L38 32 L50 74 L60 42 L67 55 L88 55' stroke='white' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root{
+  color-scheme: light;
+  --bg:#f3f6f6;
+  --bg-alt:#e8f0ef;
+  --surface:#ffffff;
+  --surface-2:#f7fafa;
+  --border:#e2e8e7;
+  --border-strong:#cddbd9;
+  --text-primary:#10231f;
+  --text-secondary:#4b625f;
+  --text-muted:#6b8582;
+  --text-on-primary:#ffffff;
+
+  --primary:#0d9488;
+  --primary-strong:#0f766e;
+  --primary-soft:#ccfbf1;
+  --primary-light:#5eead4;
+
+  --danger:#dc2626;
+  --danger-soft:#fee2e2;
+  --danger-strong-text:#b91c1c;
+
+  --warning:#f59e0b;
+  --warning-soft:#fef3c7;
+  --warning-strong-text:#92400e;
+
+  --success:#16a34a;
+  --success-strong:#15803d;
+  --success-soft:#dcfce7;
+  --success-strong-text:#15803d;
+
+  --chart-pain:#e34948;
+  --chart-walk:#1baf7a;
+  --chart-stand:#4a3aa7;
+  --chart-score:#2a78d6;
+  --chart-grid:#e1e0d9;
+  --chart-axis:#c3c2b7;
+
+  --shadow-sm: 0 1px 3px rgba(15,42,39,.06), 0 1px 2px rgba(15,42,39,.08);
+  --shadow-md: 0 6px 20px rgba(15,42,39,.10);
+  --shadow-lg: 0 16px 40px rgba(15,42,39,.16);
+
+  --radius-sm:10px;
+  --radius-md:16px;
+  --radius-lg:22px;
+  --radius-full:999px;
+  --font:'Tajawal', 'Segoe UI', Tahoma, Geneva, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0b1615;
+    --bg-alt:#0f1e1c;
+    --surface:#132523;
+    --surface-2:#17302d;
+    --border:#1e3a37;
+    --border-strong:#274743;
+    --text-primary:#eafaf7;
+    --text-secondary:#9fc3bd;
+    --text-muted:#6f8f8a;
+    --text-on-primary:#ffffff;
+
+    --primary:#2dd4bf;
+    --primary-strong:#14b8a6;
+    --primary-soft:#134e4a;
+    --primary-light:#99f6e4;
+
+    --danger:#f87171;
+    --danger-soft:#3f1d1d;
+    --danger-strong-text:#fca5a5;
+
+    --warning:#fbbf24;
+    --warning-soft:#3f2d0d;
+    --warning-strong-text:#fcd34d;
+
+    --success:#4ade80;
+    --success-strong:#22c55e;
+    --success-soft:#14301f;
+    --success-strong-text:#86efac;
+
+    --chart-pain:#e66767;
+    --chart-walk:#199e70;
+    --chart-stand:#9085e9;
+    --chart-score:#3987e5;
+    --chart-grid:#1e3a37;
+    --chart-axis:#385f5a;
+
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.4);
+    --shadow-md: 0 6px 20px rgba(0,0,0,.35);
+    --shadow-lg: 0 16px 40px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0b1615;
+  --bg-alt:#0f1e1c;
+  --surface:#132523;
+  --surface-2:#17302d;
+  --border:#1e3a37;
+  --border-strong:#274743;
+  --text-primary:#eafaf7;
+  --text-secondary:#9fc3bd;
+  --text-muted:#6f8f8a;
+  --text-on-primary:#ffffff;
+
+  --primary:#2dd4bf;
+  --primary-strong:#14b8a6;
+  --primary-soft:#134e4a;
+  --primary-light:#99f6e4;
+
+  --danger:#f87171;
+  --danger-soft:#3f1d1d;
+  --danger-strong-text:#fca5a5;
+
+  --warning:#fbbf24;
+  --warning-soft:#3f2d0d;
+  --warning-strong-text:#fcd34d;
+
+  --success:#4ade80;
+  --success-strong:#22c55e;
+  --success-soft:#14301f;
+  --success-strong-text:#86efac;
+
+  --chart-pain:#e66767;
+  --chart-walk:#199e70;
+  --chart-stand:#9085e9;
+  --chart-score:#3987e5;
+  --chart-grid:#1e3a37;
+  --chart-axis:#385f5a;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.4);
+  --shadow-md: 0 6px 20px rgba(0,0,0,.35);
+  --shadow-lg: 0 16px 40px rgba(0,0,0,.5);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text-primary);
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .25s ease, color .25s ease;
+  overscroll-behavior-y:none;
+}
+h1,h2,h3,h4,p,figure{margin:0;}
+button{font-family:inherit;}
+input,textarea,select,button{font-family:inherit; color:inherit;}
+button{cursor:pointer;}
+img,svg{display:block; max-width:100%;}
+.hidden{display:none !important;}
+.visually-hidden{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
+a{color:inherit;}
+::selection{background:var(--primary-soft); color:var(--text-primary);}
+
+/* ============================================================
+   APP SHELL
+   ============================================================ */
+#app{
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  max-width:640px;
+  margin:0 auto;
+  position:relative;
+  background:var(--bg);
+}
+.topbar{
+  position:sticky; top:0; z-index:40;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:.75rem;
+  padding:calc(env(safe-area-inset-top) + .85rem) 1.1rem .85rem;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(14px) saturate(1.4);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid var(--border);
+}
+.topbar-brand{display:flex; align-items:center; gap:.6rem; min-width:0;}
+.topbar-logo{
+  width:38px; height:38px; border-radius:12px; flex:none;
+  background:linear-gradient(135deg, var(--primary), var(--primary-strong));
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:var(--shadow-sm);
+}
+.topbar-logo svg{width:20px; height:20px;}
+.topbar-titles{min-width:0;}
+.topbar-titles h1{font-size:1.05rem; font-weight:800; line-height:1.2; white-space:nowrap;}
+.topbar-titles p{font-size:.68rem; color:var(--text-muted); font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.topbar-actions{display:flex; align-items:center; gap:.4rem; flex:none;}
+.icon-btn{
+  width:40px; height:40px; border-radius:var(--radius-full);
+  display:flex; align-items:center; justify-content:center;
+  background:var(--surface); border:1px solid var(--border);
+  font-size:1.15rem; box-shadow:var(--shadow-sm);
+  transition:transform .15s ease, background .2s ease;
+}
+.icon-btn:active{transform:scale(.9);}
+
+main{flex:1; padding:1.1rem 1.1rem calc(6.5rem + env(safe-area-inset-bottom));}
+.view{animation:viewIn .35s ease both;}
+@keyframes viewIn{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+.bottomnav{
+  position:fixed; bottom:0; inset-inline:0; z-index:40;
+  max-width:640px; margin:0 auto;
+  display:flex; justify-content:space-around;
+  padding:.55rem .5rem calc(.55rem + env(safe-area-inset-bottom));
+  background:color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter:blur(16px) saturate(1.4);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);
+  border-top:1px solid var(--border);
+}
+.nav-btn{
+  background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:.2rem;
+  padding:.35rem .9rem; border-radius:var(--radius-md); color:var(--text-muted);
+  font-size:.66rem; font-weight:700; transition:color .2s ease, background .2s ease;
+  position:relative;
+}
+.nav-btn .nav-emoji{font-size:1.3rem; transition:transform .2s ease;}
+.nav-btn.active{color:var(--primary-strong); background:var(--primary-soft);}
+.nav-btn.active .nav-emoji{transform:translateY(-2px) scale(1.08);}
+.nav-btn:active .nav-emoji{transform:scale(.85);}
+
+/* ============================================================
+   TYPOGRAPHY HELPERS
+   ============================================================ */
+.section-title{font-size:1.02rem; font-weight:800; margin-bottom:.7rem; display:flex; align-items:center; gap:.4rem;}
+.section-title .en{font-size:.66rem; font-weight:500; color:var(--text-muted);}
+.eyebrow{font-size:.72rem; font-weight:700; color:var(--primary-strong); text-transform:uppercase; letter-spacing:.03em;}
+.muted{color:var(--text-muted);}
+.secondary{color:var(--text-secondary);}
+.en-label{font-size:.68rem; color:var(--text-muted); font-weight:500; direction:ltr; unicode-bidi:isolate;}
+.num{direction:ltr; unicode-bidi:isolate; font-variant-numeric:tabular-nums;}
+
+/* ============================================================
+   CARDS & COMMON COMPONENTS
+   ============================================================ */
+.card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg);
+  padding:1.1rem; box-shadow:var(--shadow-sm);
+}
+.card + .card{margin-top:.9rem;}
+.stack > * + *{margin-top:.9rem;}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.4rem;
+  border-radius:var(--radius-md); border:1px solid transparent; padding:.85rem 1.2rem;
+  font-weight:800; font-size:.92rem; transition:transform .12s ease, filter .2s ease, background .2s ease;
+  width:100%;
+}
+.btn:active{transform:scale(.98);}
+.btn-primary{background:linear-gradient(135deg, var(--primary), var(--primary-strong)); color:#fff; box-shadow:0 8px 20px -6px color-mix(in srgb, var(--primary-strong) 60%, transparent);}
+.btn-primary:active{filter:brightness(.95);}
+.btn-secondary{background:var(--surface-2); color:var(--text-primary); border-color:var(--border-strong);}
+.btn-ghost{background:transparent; color:var(--primary-strong); border-color:var(--border);}
+.btn-danger{background:var(--danger-soft); color:var(--danger-strong-text);}
+.btn-sm{padding:.55rem .9rem; font-size:.8rem; width:auto;}
+.btn:disabled{opacity:.45; pointer-events:none;}
+
+.badge{
+  display:inline-flex; align-items:center; gap:.3rem; padding:.28rem .6rem; border-radius:var(--radius-full);
+  font-size:.72rem; font-weight:700;
+}
+.badge-good{background:var(--success-soft); color:var(--success-strong-text);}
+.badge-warn{background:var(--warning-soft); color:var(--warning-strong-text);}
+.badge-bad{background:var(--danger-soft); color:var(--danger-strong-text);}
+.badge-neutral{background:var(--primary-soft); color:var(--primary-strong);}
+
+/* ============================================================
+   TODAY VIEW — HERO / DATE HEADER
+   ============================================================ */
+.date-hero{
+  background:linear-gradient(155deg, var(--primary-strong), var(--primary) 60%, #0aa88f);
+  border-radius:var(--radius-lg); padding:1.3rem 1.2rem; color:#fff; position:relative; overflow:hidden;
+  box-shadow:var(--shadow-md);
+}
+.date-hero::after{
+  content:''; position:absolute; inset-inline-end:-40px; top:-40px; width:160px; height:160px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,.18), transparent 70%);
+}
+.date-hero-top{display:flex; align-items:flex-start; justify-content:space-between; gap:.5rem;}
+.date-hero .greeting{font-size:.82rem; opacity:.92; font-weight:600;}
+.date-hero .datestr{font-size:1.32rem; font-weight:800; margin-top:.15rem;}
+.date-hero .daybadge{
+  background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.3); border-radius:var(--radius-full);
+  padding:.35rem .7rem; font-size:.72rem; font-weight:700; white-space:nowrap;
+}
+.date-hero .appt-row{
+  margin-top:.9rem; display:flex; align-items:center; gap:.4rem; font-size:.76rem; font-weight:600; opacity:.95;
+  background:rgba(255,255,255,.12); border-radius:var(--radius-md); padding:.5rem .7rem;
+}
+
+.welcome-card{text-align:center; padding:1.6rem 1.1rem;}
+.welcome-card .emoji{font-size:2.4rem;}
+.welcome-card h2{font-size:1.1rem; font-weight:800; margin-top:.5rem;}
+.welcome-card p{font-size:.85rem; color:var(--text-secondary); margin-top:.4rem; line-height:1.7;}
+
+/* Already logged snapshot */
+.snapshot-head{display:flex; align-items:center; justify-content:space-between; gap:.6rem;}
+.snapshot-head .check{
+  width:44px; height:44px; border-radius:50%; background:var(--success-soft); color:var(--success-strong-text);
+  display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex:none;
+}
+.snapshot-grid{display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin-top:1rem;}
+.snap-item{background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-md); padding:.65rem .7rem;}
+.snap-item .k{font-size:.66rem; color:var(--text-muted); font-weight:700; display:flex; align-items:center; gap:.3rem;}
+.snap-item .v{font-size:.92rem; font-weight:800; margin-top:.15rem;}
+.snap-note{margin-top:.7rem; background:var(--primary-soft); border-radius:var(--radius-md); padding:.7rem .8rem; font-size:.82rem; color:var(--text-primary); line-height:1.6;}
+
+/* ============================================================
+   FORM — METRICS
+   ============================================================ */
+.edit-banner{
+  display:flex; align-items:center; justify-content:space-between; gap:.5rem;
+  background:var(--warning-soft); color:var(--warning-strong-text); border-radius:var(--radius-md);
+  padding:.6rem .8rem; font-size:.78rem; font-weight:700; margin-bottom:.9rem;
+}
+.edit-banner button{background:none; border:none; text-decoration:underline; font-weight:800; color:inherit; font-size:.78rem;}
+
+.field{margin-bottom:0;}
+.field-head{display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; margin-bottom:.55rem;}
+.field-label{display:flex; align-items:center; gap:.45rem; font-weight:800; font-size:.94rem;}
+.field-label .ico{font-size:1.1rem;}
+.field-value{font-weight:800; font-size:1.15rem; color:var(--primary-strong);}
+.field-value .unit{font-size:.7rem; font-weight:600; color:var(--text-muted); margin-inline-start:.2rem;}
+
+input[type="range"]{
+  -webkit-appearance:none; appearance:none; width:100%; height:10px; border-radius:var(--radius-full);
+  background:var(--border); direction:ltr; outline:none; touch-action:pan-y;
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none; width:26px; height:26px; border-radius:50%;
+  background:var(--surface); border:4px solid var(--primary-strong); box-shadow:var(--shadow-md); cursor:pointer;
+  margin-top:0;
+}
+input[type="range"]::-moz-range-thumb{
+  width:26px; height:26px; border-radius:50%; background:var(--surface); border:4px solid var(--primary-strong);
+  box-shadow:var(--shadow-md); cursor:pointer;
+}
+input[type="range"]::-moz-range-track{background:transparent;}
+
+.chip-row{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.55rem;}
+.chip{
+  border:1px solid var(--border-strong); background:var(--surface-2); color:var(--text-secondary);
+  border-radius:var(--radius-full); padding:.4rem .85rem; font-size:.78rem; font-weight:700;
+  transition:all .15s ease;
+}
+.chip:active{transform:scale(.93);}
+.chip.selected{background:var(--primary-strong); border-color:var(--primary-strong); color:#fff; box-shadow:0 4px 12px -3px color-mix(in srgb, var(--primary-strong) 55%, transparent);}
+
+.option-grid{display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin-top:.6rem;}
+.option-card{
+  border:1.5px solid var(--border-strong); background:var(--surface-2); border-radius:var(--radius-md);
+  padding:.75rem .6rem; text-align:center; transition:all .15s ease;
+}
+.option-card:active{transform:scale(.95);}
+.option-card .emoji{font-size:1.5rem; display:block;}
+.option-card .lbl{font-size:.78rem; font-weight:800; margin-top:.3rem; display:block;}
+.option-card .sub{font-size:.62rem; color:var(--text-muted); display:block; direction:ltr;}
+.option-card.selected{border-color:var(--primary-strong); background:var(--primary-soft); box-shadow:0 4px 14px -4px color-mix(in srgb, var(--primary-strong) 50%, transparent);}
+.option-card.selected .lbl{color:var(--primary-strong);}
+.option-card.wide{grid-column:1 / -1;}
+.option-card.error-flash{animation:shakeErr .4s ease;}
+@keyframes shakeErr{
+  0%,100%{transform:translateX(0);} 20%{transform:translateX(-6px);} 40%{transform:translateX(6px);}
+  60%{transform:translateX(-4px);} 80%{transform:translateX(4px);}
+}
+.option-card.error-flash{border-color:var(--danger);}
+
+.pain-face{font-size:2.1rem; text-align:center; margin-bottom:.2rem; transition:transform .15s ease;}
+.pain-word{text-align:center; font-size:.76rem; font-weight:700; color:var(--text-secondary); margin-top:.3rem;}
+
+textarea{
+  width:100%; border:1.5px solid var(--border-strong); border-radius:var(--radius-md); background:var(--surface-2);
+  padding:.75rem .8rem; font-size:.88rem; resize:vertical; min-height:70px; color:var(--text-primary);
+}
+textarea:focus, input:focus{outline:2px solid var(--primary-light); outline-offset:1px;}
+.char-count{font-size:.65rem; color:var(--text-muted); text-align:end; margin-top:.3rem;}
+
+.save-bar{position:sticky; bottom:calc(5.2rem + env(safe-area-inset-bottom)); margin-top:1.2rem; z-index:5;}
+.save-bar .btn{box-shadow:var(--shadow-lg);}
+
+/* ============================================================
+   RECOVERY SCORE RING
+   ============================================================ */
+.ring-wrap{display:flex; align-items:center; gap:1.1rem;}
+.ring-svg{width:128px; height:128px; flex:none;}
+.ring-bg{fill:none; stroke:var(--border); stroke-width:12;}
+.ring-progress{fill:none; stroke:var(--chart-score); stroke-width:12; stroke-linecap:round; transform:rotate(-90deg); transform-origin:60px 60px; transition:stroke-dashoffset 1s cubic-bezier(.16,1,.3,1), stroke .5s ease;}
+.ring-center{font-family:var(--font);}
+.ring-number{font-size:1.9rem; font-weight:800; fill:var(--text-primary);}
+.ring-outof{font-size:.62rem; fill:var(--text-muted); font-weight:700;}
+.ring-info{flex:1; min-width:0;}
+.ring-info .lbl{font-size:.8rem; font-weight:700; color:var(--text-secondary);}
+.ring-trend{font-size:.86rem; font-weight:800; margin-top:.4rem; line-height:1.5;}
+.trend-up{color:var(--success-strong-text);}
+.trend-down{color:var(--danger-strong-text);}
+.trend-flat{color:var(--text-secondary);}
+
+/* ============================================================
+   WARNINGS / INSIGHT
+   ============================================================ */
+.warning-card{
+  display:flex; gap:.7rem; background:var(--danger-soft); border:1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+  border-radius:var(--radius-md); padding:.8rem .9rem;
+}
+.warning-card + .warning-card{margin-top:.6rem;}
+.warning-card .ico{font-size:1.3rem; flex:none;}
+.warning-card .title{font-weight:800; font-size:.86rem; color:var(--danger-strong-text);}
+.warning-card .desc{font-size:.78rem; color:var(--text-secondary); margin-top:.2rem; line-height:1.6;}
+.all-clear{
+  display:flex; align-items:center; gap:.6rem; background:var(--success-soft); border-radius:var(--radius-md);
+  padding:.75rem .9rem; color:var(--success-strong-text); font-weight:700; font-size:.85rem;
+}
+
+.insight-card{background:linear-gradient(160deg, var(--primary-soft), var(--surface) 70%);}
+.insight-card p{font-size:.86rem; line-height:1.85; color:var(--text-primary);}
+.insight-card p + p{margin-top:.5rem;}
+
+/* ============================================================
+   METRIC TABS + CHART BOX
+   ============================================================ */
+.tab-row{display:flex; gap:.4rem; overflow-x:auto; padding-bottom:.2rem; scrollbar-width:none;}
+.tab-row::-webkit-scrollbar{display:none;}
+.tab-btn{
+  flex:none; border:1px solid var(--border-strong); background:var(--surface-2); color:var(--text-secondary);
+  padding:.5rem 1rem; border-radius:var(--radius-full); font-size:.78rem; font-weight:800; display:flex; align-items:center; gap:.35rem;
+}
+.tab-btn .dot{width:8px; height:8px; border-radius:50%; flex:none;}
+.tab-btn.active{background:var(--text-primary); border-color:var(--text-primary); color:var(--bg);}
+.chart-box{position:relative; height:230px; margin-top:.9rem; direction:ltr;}
+.chart-box.small{height:190px;}
+.chart-empty{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; text-align:center;
+  color:var(--text-muted); font-size:.8rem; gap:.4rem; padding:1rem;
+}
+.chart-empty .emoji{font-size:1.6rem;}
+
+/* horizontal frequency bars */
+.freq-row{display:flex; align-items:center; gap:.6rem; padding:.4rem 0;}
+.freq-row .emoji{font-size:1.15rem; width:1.6rem; text-align:center; flex:none;}
+.freq-row .lbl{font-size:.78rem; font-weight:700; width:6.6rem; flex:none; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.freq-row .track{flex:1; background:var(--surface-2); border-radius:var(--radius-full); height:10px; overflow:hidden; border:1px solid var(--border);}
+.freq-row .fill{height:100%; background:linear-gradient(90deg, var(--primary), var(--primary-strong)); border-radius:var(--radius-full); width:0; transition:width 1s cubic-bezier(.16,1,.3,1);}
+.freq-row .pct{font-size:.72rem; font-weight:800; color:var(--text-secondary); width:2.6rem; flex:none; text-align:end; direction:ltr;}
+
+/* week comparison cards */
+.week-scroll{display:flex; gap:.7rem; overflow-x:auto; padding:.2rem .1rem .6rem; scroll-snap-type:x proximity;}
+.week-scroll::-webkit-scrollbar{height:5px;}
+.week-scroll::-webkit-scrollbar-thumb{background:var(--border-strong); border-radius:var(--radius-full);}
+.week-card{
+  flex:none; width:170px; scroll-snap-align:start; background:var(--surface-2); border:1px solid var(--border);
+  border-radius:var(--radius-md); padding:.85rem .9rem;
+}
+.week-card .wk-title{font-size:.82rem; font-weight:800;}
+.week-card .wk-range{font-size:.62rem; color:var(--text-muted); margin-top:.1rem;}
+.week-card .wk-stat{display:flex; justify-content:space-between; font-size:.76rem; margin-top:.5rem;}
+.week-card .wk-stat b{font-weight:800;}
+.week-card .wk-delta{margin-top:.5rem; font-size:.68rem; font-weight:800;}
+
+.two-col{display:grid; grid-template-columns:1fr 1fr; gap:.7rem;}
+.highlight-card{border-radius:var(--radius-md); padding:.8rem .85rem;}
+.highlight-card .htitle{font-size:.68rem; font-weight:800; display:flex; align-items:center; gap:.3rem;}
+.highlight-card .hdate{font-size:.66rem; color:var(--text-muted); margin-top:.1rem;}
+.highlight-card .hscore{font-size:1.5rem; font-weight:800; margin-top:.4rem;}
+.highlight-best{background:var(--success-soft); color:var(--success-strong-text);}
+.highlight-best .hdate,.highlight-best .htitle{color:var(--success-strong-text);}
+.highlight-hard{background:var(--warning-soft); color:var(--warning-strong-text);}
+.highlight-hard .hdate,.highlight-hard .htitle{color:var(--warning-strong-text);}
+
+/* ============================================================
+   JOURNEY VIEW
+   ============================================================ */
+.journey-top-grid{display:grid; grid-template-columns:1fr 1fr; gap:.7rem;}
+.streak-card{background:linear-gradient(160deg,#f59e0b,#dc2626); color:#fff; text-align:center;}
+.streak-card .flame{font-size:2.1rem; animation:flicker 2.2s ease-in-out infinite;}
+@keyframes flicker{0%,100%{transform:scale(1) rotate(0deg);} 50%{transform:scale(1.08) rotate(-2deg);}}
+.streak-card .num{font-size:1.9rem; font-weight:800; margin-top:.15rem;}
+.streak-card .lbl{font-size:.72rem; font-weight:700; opacity:.95;}
+.countdown-card{background:linear-gradient(160deg, var(--primary-strong), #0891b2); color:#fff; text-align:center;}
+.countdown-card .cico{font-size:2.1rem;}
+.countdown-card .num{font-size:1.9rem; font-weight:800; margin-top:.15rem;}
+.countdown-card .lbl{font-size:.72rem; font-weight:700; opacity:.95;}
+
+.cal-head{display:flex; align-items:center; justify-content:space-between;}
+.cal-nav-btn{width:34px; height:34px; border-radius:50%; border:1px solid var(--border-strong); background:var(--surface-2); font-size:1rem; display:flex; align-items:center; justify-content:center;}
+.cal-month-label{font-weight:800; font-size:.92rem;}
+.cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:.3rem; margin-top:.8rem;}
+.cal-dow{text-align:center; font-size:.62rem; font-weight:800; color:var(--text-muted); padding-bottom:.2rem;}
+.cal-cell{
+  aspect-ratio:1; border-radius:9px; display:flex; align-items:center; justify-content:center;
+  font-size:.72rem; font-weight:700; position:relative; color:var(--text-secondary); background:var(--surface-2);
+  border:1px solid transparent;
+}
+.cal-cell.empty{background:transparent;}
+.cal-cell.future{opacity:.35;}
+.cal-cell.today{border-color:var(--primary-strong); box-shadow:0 0 0 2px color-mix(in srgb, var(--primary-strong) 30%, transparent) inset;}
+.cal-cell.has-data{color:#fff; cursor:pointer;}
+.cal-cell.p1{background:#16a34a;} .cal-cell.p2{background:#65a30d;} .cal-cell.p3{background:#eab308; color:#241c00;}
+.cal-cell.p4{background:#f97316;} .cal-cell.p5{background:#dc2626;}
+.cal-legend{display:flex; align-items:center; justify-content:center; gap:.45rem; margin-top:.85rem; flex-wrap:wrap;}
+.cal-legend .sw{width:12px; height:12px; border-radius:4px; display:inline-block; margin-inline-end:.2rem;}
+.cal-legend span{font-size:.62rem; color:var(--text-muted); display:flex; align-items:center;}
+
+.milestone-grid{display:grid; grid-template-columns:1fr 1fr; gap:.7rem;}
+.milestone-card{
+  border-radius:var(--radius-md); padding:.85rem .7rem; text-align:center; border:1.5px solid var(--border);
+  background:var(--surface-2); transition:transform .15s ease;
+}
+.milestone-card.done{background:linear-gradient(160deg, var(--primary-soft), var(--surface)); border-color:var(--primary-light);}
+.milestone-card .m-emoji{font-size:1.7rem; filter:grayscale(1); opacity:.4;}
+.milestone-card.done .m-emoji{filter:none; opacity:1;}
+.milestone-card .m-title{font-size:.74rem; font-weight:800; margin-top:.4rem; line-height:1.4;}
+.milestone-card .m-date{font-size:.62rem; color:var(--primary-strong); font-weight:700; margin-top:.25rem;}
+.milestone-card .m-locked{font-size:.62rem; color:var(--text-muted); margin-top:.25rem;}
+
+/* ============================================================
+   REPORT VIEW
+   ============================================================ */
+.report-header{text-align:center; padding-bottom:1rem; border-bottom:2px solid var(--border);}
+.report-header .rico{font-size:1.8rem;}
+.report-header h2{font-size:1.15rem; font-weight:800; margin-top:.3rem;}
+.report-header .sub{font-size:.78rem; color:var(--text-muted); margin-top:.2rem;}
+.report-meta{display:flex; justify-content:space-around; margin-top:.9rem; gap:.5rem;}
+.report-meta .mi{text-align:center;}
+.report-meta .mi .k{font-size:.62rem; color:var(--text-muted); font-weight:700;}
+.report-meta .mi .v{font-size:.86rem; font-weight:800; margin-top:.1rem;}
+
+.rp-table{width:100%; border-collapse:collapse; margin-top:.7rem; font-size:.74rem;}
+.rp-table th,.rp-table td{padding:.5rem .4rem; text-align:center; border-bottom:1px solid var(--border);}
+.rp-table th{color:var(--text-muted); font-weight:800; font-size:.66rem;}
+.rp-table td{font-weight:700;}
+.rp-table tr:first-child th{border-top:1px solid var(--border);}
+
+.improve-banner{
+  text-align:center; background:linear-gradient(135deg, var(--primary-soft), var(--surface));
+  border-radius:var(--radius-md); padding:1rem; margin-top:.8rem;
+}
+.improve-banner .big{font-size:1.9rem; font-weight:800; color:var(--primary-strong);}
+.improve-banner .cap{font-size:.76rem; color:var(--text-secondary); font-weight:700; margin-top:.2rem;}
+
+.report-charts-grid{display:grid; grid-template-columns:1fr; gap:1rem; margin-top:.5rem;}
+.rp-chart-card .rp-chart-title{font-size:.78rem; font-weight:800; margin-bottom:.3rem;}
+
+.warn-list-item{display:flex; gap:.5rem; padding:.5rem 0; border-bottom:1px dashed var(--border); font-size:.76rem;}
+.warn-list-item:last-child{border-bottom:none;}
+.warn-list-item .wdate{color:var(--text-muted); font-weight:700; flex:none; width:4.6rem; direction:ltr; text-align:right;}
+.disclaimer{font-size:.68rem; color:var(--text-muted); line-height:1.7; margin-top:1.2rem; text-align:center; padding-top:.9rem; border-top:1px solid var(--border);}
+
+.empty-state{text-align:center; padding:2.6rem 1.2rem; color:var(--text-muted);}
+.empty-state .emoji{font-size:2.4rem;}
+.empty-state h3{font-size:1rem; font-weight:800; color:var(--text-primary); margin-top:.6rem;}
+.empty-state p{font-size:.82rem; margin-top:.3rem; line-height:1.7;}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+.modal-overlay{
+  position:fixed; inset:0; background:rgba(5,15,14,.55); z-index:100; display:flex; align-items:flex-end;
+  justify-content:center; backdrop-filter:blur(2px); animation:fadeBg .2s ease;
+}
+@keyframes fadeBg{from{opacity:0;} to{opacity:1;}}
+.modal-overlay.center{align-items:center; padding:1rem;}
+.modal-panel{
+  background:var(--surface); width:100%; max-width:640px; max-height:88vh; overflow-y:auto;
+  border-radius:22px 22px 0 0; padding:1.2rem 1.2rem calc(1.4rem + env(safe-area-inset-bottom));
+  animation:sheetUp .3s cubic-bezier(.16,1,.3,1);
+  box-shadow:var(--shadow-lg);
+}
+.modal-overlay.center .modal-panel{border-radius:var(--radius-lg); max-height:80vh;}
+@keyframes sheetUp{from{transform:translateY(30px); opacity:.6;} to{transform:translateY(0); opacity:1;}}
+.modal-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem;}
+.modal-head h3{font-size:1.05rem; font-weight:800;}
+.modal-close{width:34px; height:34px; border-radius:50%; background:var(--surface-2); border:1px solid var(--border); font-size:1rem;}
+
+.settings-field{margin-bottom:1rem;}
+.settings-field label{display:block; font-size:.8rem; font-weight:800; margin-bottom:.4rem;}
+.settings-field input[type="text"], .settings-field input[type="date"]{
+  width:100%; border:1.5px solid var(--border-strong); background:var(--surface-2); border-radius:var(--radius-md);
+  padding:.7rem .8rem; font-size:.88rem; color-scheme:inherit;
+}
+.settings-field .help{font-size:.68rem; color:var(--text-muted); margin-top:.35rem; line-height:1.6;}
+.settings-row{display:flex; gap:.6rem;}
+.settings-row .btn{flex:1;}
+.hr-sep{height:1px; background:var(--border); margin:1.1rem 0;}
+.about-box{background:var(--surface-2); border-radius:var(--radius-md); padding:.8rem .9rem; font-size:.72rem; color:var(--text-secondary); line-height:1.8;}
+
+.day-detail-grid{display:grid; grid-template-columns:1fr 1fr; gap:.55rem;}
+
+.celebrate-panel{text-align:center; padding-top:1.6rem;}
+.celebrate-emoji{font-size:3.4rem; animation:popIn .5s cubic-bezier(.34,1.56,.64,1);}
+@keyframes popIn{0%{transform:scale(0) rotate(-15deg); opacity:0;} 100%{transform:scale(1) rotate(0); opacity:1;}}
+.celebrate-title{font-size:1.2rem; font-weight:800; margin-top:.6rem; color:var(--primary-strong);}
+.celebrate-desc{font-size:.86rem; color:var(--text-secondary); margin-top:.4rem; line-height:1.7;}
+.confetti{position:fixed; width:8px; height:14px; top:40%; left:50%; z-index:200; pointer-events:none; border-radius:2px;}
+
+/* ============================================================
+   TOASTS
+   ============================================================ */
+#toast-container{position:fixed; bottom:calc(5.4rem + env(safe-area-inset-bottom)); inset-inline:0; z-index:150; display:flex; flex-direction:column; align-items:center; gap:.5rem; pointer-events:none;}
+.toast{
+  background:var(--text-primary); color:var(--bg); padding:.65rem 1.1rem; border-radius:var(--radius-full);
+  font-size:.8rem; font-weight:700; box-shadow:var(--shadow-lg); animation:toastIn .25s ease; max-width:88%; text-align:center;
+}
+.toast.err{background:var(--danger);}
+@keyframes toastIn{from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:translateY(0);}}
+.toast.out{animation:toastOut .25s ease forwards;}
+@keyframes toastOut{to{opacity:0; transform:translateY(12px);}}
+
+/* ============================================================
+   RESPONSIVE ENHANCEMENTS
+   ============================================================ */
+@media (min-width:560px){
+  .snapshot-grid{grid-template-columns:1fr 1fr 1fr;}
+  .report-charts-grid{grid-template-columns:1fr 1fr;}
+}
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+@media print{
+  @page{ margin:14mm; }
+  body{background:#fff !important;}
+  .topbar,.bottomnav,.save-bar,#toast-container,.modal-overlay,.view:not(#view-report),#btn-print{display:none !important;}
+  #app{max-width:none; display:block;}
+  main{padding:0 !important;}
+  #view-report{display:block !important; animation:none !important;}
+  .card{box-shadow:none !important; border:1px solid #ddd !important; break-inside:avoid;}
+  .report-charts-grid{grid-template-columns:1fr 1fr !important;}
+  .rp-chart-card{break-inside:avoid;}
+  :root{
+    --bg:#fff; --surface:#fff; --surface-2:#f7f7f7; --text-primary:#111; --text-secondary:#333; --text-muted:#666; --border:#ddd;
+  }
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="topbar-logo">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M12 55 L30 55 L38 32 L50 74 L60 42 L67 55 L88 55" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="topbar-titles">
+        <h1>رحلة التعافي</h1>
+        <p>متابعة تعافي العصب الوركي</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btn-theme-toggle" title="الوضع الداكن" aria-label="تبديل الوضع الداكن">🌙</button>
+      <button class="icon-btn" id="btn-settings" title="الإعدادات" aria-label="الإعدادات">⚙️</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ TODAY VIEW ============ -->
+    <section id="view-today" class="view">
+      <div class="date-hero">
+        <div class="date-hero-top">
+          <div>
+            <div class="greeting" id="today-greeting">مرحباً 👋</div>
+            <div class="datestr" id="today-datestr">—</div>
+          </div>
+          <div class="daybadge" id="today-daybadge">اليوم 1</div>
+        </div>
+        <div class="appt-row" id="today-appt-row">🩺 <span id="today-appt-text">—</span></div>
+      </div>
+
+      <div id="today-body" style="margin-top:1rem;">
+        <!-- filled by JS: welcome / snapshot / form -->
+      </div>
+    </section>
+
+    <!-- ============ DASHBOARD VIEW ============ -->
+    <section id="view-dashboard" class="view hidden">
+      <h2 class="section-title">📊 لوحة المتابعة <span class="en">Dashboard</span></h2>
+
+      <div id="dash-empty" class="card empty-state hidden">
+        <div class="emoji">📈</div>
+        <h3>لا توجد بيانات كافية بعد</h3>
+        <p>سجّل يومك الأول من شاشة "اليوم" لتبدأ برؤية إحصائياتك وتحليلك هنا.</p>
+      </div>
+
+      <div id="dash-content" class="hidden">
+        <div class="card">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52"/>
+              <circle class="ring-progress" id="ring-progress" cx="60" cy="60" r="52"/>
+              <text x="60" y="63" text-anchor="middle" class="ring-number num" id="ring-number">0</text>
+              <text x="60" y="80" text-anchor="middle" class="ring-outof">من 100</text>
+            </svg>
+            <div class="ring-info">
+              <div class="lbl">درجة التعافي لهذا الأسبوع <span class="en-label">Recovery Score</span></div>
+              <div class="ring-trend" id="ring-trend">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="warnings-section" class="card hidden">
+          <h3 class="section-title">⚠️ تنبيهات <span class="en">Alerts</span></h3>
+          <div id="warnings-container"></div>
+        </div>
+
+        <div class="card insight-card">
+          <h3 class="section-title">✨ كيف حالك هذا الأسبوع؟</h3>
+          <div id="insight-text"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">📈 المؤشرات عبر الوقت <span class="en">Trends</span></h3>
+          <div class="tab-row" id="metric-tabs">
+            <button class="tab-btn" data-metric="pain"><span class="dot" style="background:var(--chart-pain)"></span>الألم</button>
+            <button class="tab-btn" data-metric="walk"><span class="dot" style="background:var(--chart-walk)"></span>المشي</button>
+            <button class="tab-btn" data-metric="stand"><span class="dot" style="background:var(--chart-stand)"></span>الوقوف</button>
+            <button class="tab-btn" data-metric="score"><span class="dot" style="background:var(--chart-score)"></span>درجة التعافي</button>
+          </div>
+          <div class="chart-box" id="trendChart-box"><canvas id="trendChart"></canvas></div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">🧭 نوع الإحساس هذا الأسبوع <span class="en">Sensation</span></h3>
+          <div id="sensation-bars"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">💊 الالتزام بالدواء أسبوعياً <span class="en">Adherence</span></h3>
+          <div class="chart-box small" id="adherenceChart-box"><canvas id="adherenceChart"></canvas></div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">🗓️ مقارنة الأسابيع <span class="en">Week over Week</span></h3>
+          <div class="week-scroll" id="week-cards"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="card highlight-card highlight-best">
+            <div class="htitle">🌟 أفضل يوم</div>
+            <div class="hdate" id="best-day-date">—</div>
+            <div class="hscore num" id="best-day-score">—</div>
+          </div>
+          <div class="card highlight-card highlight-hard">
+            <div class="htitle">💪 أصعب يوم</div>
+            <div class="hdate" id="hard-day-date">—</div>
+            <div class="hscore num" id="hard-day-score">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ JOURNEY VIEW ============ -->
+    <section id="view-journey" class="view hidden">
+      <h2 class="section-title">🧭 رحلتك <span class="en">Journey</span></h2>
+
+      <div class="journey-top-grid">
+        <div class="card streak-card">
+          <div class="flame">🔥</div>
+          <div class="num" id="streak-number">0</div>
+          <div class="lbl">أيام متتالية</div>
+        </div>
+        <div class="card countdown-card">
+          <div class="cico">🩺</div>
+          <div class="num" id="countdown-number">—</div>
+          <div class="lbl" id="countdown-label">حتى موعد الطبيب</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="cal-head">
+          <button class="cal-nav-btn" id="cal-prev">‹</button>
+          <div class="cal-month-label" id="cal-month-label">—</div>
+          <button class="cal-nav-btn" id="cal-next">›</button>
+        </div>
+        <div class="cal-grid" id="cal-dow-row"></div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-legend">
+          <span><i class="sw" style="background:var(--surface-2); border:1px solid var(--border)"></i>لا يوجد تسجيل</span>
+          <span><i class="sw p1"></i>خفيف</span>
+          <span><i class="sw p3"></i>متوسط</span>
+          <span><i class="sw p5"></i>شديد</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title">🏅 الإنجازات <span class="en">Milestones</span></h3>
+        <div class="milestone-grid" id="milestone-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ REPORT VIEW ============ -->
+    <section id="view-report" class="view hidden">
+      <h2 class="section-title">🩺 تقرير الطبيب <span class="en">Doctor Report</span></h2>
+
+      <div id="report-empty" class="card empty-state hidden">
+        <div class="emoji">📄</div>
+        <h3>لا توجد بيانات لإنشاء تقرير</h3>
+        <p>سجّل بضعة أيام على الأقل ليتم إنشاء تقرير طبي ملخّص هنا.</p>
+      </div>
+
+      <div id="report-content" class="hidden">
+        <button class="btn btn-primary" id="btn-print" style="margin-bottom:1rem;">🖨️ طباعة / حفظ كـ PDF</button>
+
+        <div class="card">
+          <div class="report-header">
+            <div class="rico">🩺</div>
+            <h2>تقرير متابعة تعافي العصب الوركي</h2>
+            <div class="sub">Sciatic Nerve Recovery Progress Report</div>
+          </div>
+          <div class="report-meta">
+            <div class="mi"><div class="k">المريض</div><div class="v" id="rp-name">—</div></div>
+            <div class="mi"><div class="k">الفترة</div><div class="v num" id="rp-range">—</div></div>
+            <div class="mi"><div class="k">تاريخ الإنشاء</div><div class="v num" id="rp-generated">—</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">📊 المتوسطات الأسبوعية <span class="en">Weekly Averages</span></h3>
+          <div style="overflow-x:auto;">
+            <table class="rp-table">
+              <thead><tr>
+                <th>الأسبوع</th><th>الألم<br><span class="en-label">Pain</span></th><th>المشي (م)<br><span class="en-label">Walk</span></th>
+                <th>الوقوف (د)<br><span class="en-label">Stand</span></th><th>الدواء %<br><span class="en-label">Meds</span></th><th>الدرجة<br><span class="en-label">Score</span></th>
+              </tr></thead>
+              <tbody id="rp-weekly-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="improve-banner">
+            <div class="big num" id="rp-improve-pct">—</div>
+            <div class="cap">نسبة التحسن الإجمالية منذ الأسبوع الأول</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">🧭 نمط الإحساس <span class="en">Sensation Pattern</span></h3>
+          <div id="rp-sensation-bars"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">🎯 نمط مسبب الألم <span class="en">Trigger Pattern</span></h3>
+          <div id="rp-trigger-bars"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">⚠️ التنبيهات المسجّلة خلال الفترة</h3>
+          <div id="rp-warnings-list"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">📈 الرسوم البيانية <span class="en">Charts</span></h3>
+          <div class="report-charts-grid">
+            <div class="rp-chart-card"><div class="rp-chart-title">الألم اليومي (Pain 1–10)</div><div class="chart-box small" id="rp-painChart-box"><canvas id="rp-painChart"></canvas></div></div>
+            <div class="rp-chart-card"><div class="rp-chart-title">مسافة المشي (Walking, m)</div><div class="chart-box small" id="rp-walkChart-box"><canvas id="rp-walkChart"></canvas></div></div>
+            <div class="rp-chart-card"><div class="rp-chart-title">مدة الوقوف (Standing, min)</div><div class="chart-box small" id="rp-standChart-box"><canvas id="rp-standChart"></canvas></div></div>
+            <div class="rp-chart-card"><div class="rp-chart-title">درجة التعافي (Recovery Score)</div><div class="chart-box small" id="rp-scoreChart-box"><canvas id="rp-scoreChart"></canvas></div></div>
+          </div>
+          <div class="rp-chart-card" style="margin-top:1rem;"><div class="rp-chart-title">الالتزام بالدواء أسبوعياً (Adherence %)</div><div class="chart-box small" id="rp-adherenceChart-box"><canvas id="rp-adherenceChart"></canvas></div></div>
+        </div>
+
+        <div class="disclaimer">
+          هذا التقرير أداة متابعة ذاتية للأعراض ولا يُغني عن الفحص والتقييم الطبي المتخصص. جميع البيانات مسجّلة ذاتياً من قبل المريض.<br>
+          This report is a self-tracking aid and does not replace professional medical evaluation. All data is self-reported by the patient.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ BOTTOM NAV ============ -->
+  <nav class="bottomnav">
+    <button class="nav-btn active" data-view="today"><span class="nav-emoji">📋</span>اليوم</button>
+    <button class="nav-btn" data-view="dashboard"><span class="nav-emoji">📊</span>الإحصائيات</button>
+    <button class="nav-btn" data-view="journey"><span class="nav-emoji">🧭</span>الرحلة</button>
+    <button class="nav-btn" data-view="report"><span class="nav-emoji">🩺</span>التقرير</button>
+  </nav>
+</div>
+
+<!-- ============ MODAL: SETTINGS ============ -->
+<div class="modal-overlay hidden" id="modal-settings">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h3>⚙️ الإعدادات <span class="en-label">Settings</span></h3>
+      <button class="modal-close" data-close-modal="modal-settings">✕</button>
+    </div>
+
+    <div class="settings-field">
+      <label>اسم المريض <span class="en-label">Patient name</span></label>
+      <input type="text" id="settings-name" placeholder="Hussein">
+    </div>
+    <div class="settings-field">
+      <label>موعد الطبيب القادم <span class="en-label">Appointment date</span></label>
+      <input type="date" id="settings-appointment">
+    </div>
+    <div class="settings-field">
+      <label>تاريخ بداية العلاج <span class="en-label">Treatment start date</span></label>
+      <input type="date" id="settings-startdate">
+      <div class="help">يُستخدم هذا التاريخ لحساب رقم الأسبوع في الإحصائيات والتقرير. يتم ضبطه تلقائياً عند أول تسجيل.</div>
+    </div>
+
+    <div class="hr-sep"></div>
+
+    <div class="settings-field">
+      <label>النسخ الاحتياطي للبيانات <span class="en-label">Backup</span></label>
+      <div class="settings-row">
+        <button class="btn btn-secondary" id="btn-export">⬇️ تصدير JSON</button>
+        <button class="btn btn-secondary" id="btn-import-trigger">⬆️ استيراد JSON</button>
+      </div>
+      <input type="file" id="input-import" accept="application/json" class="hidden">
+    </div>
+
+    <div class="hr-sep"></div>
+
+    <button class="btn btn-danger" id="btn-reset-data">🗑️ حذف جميع البيانات</button>
+
+    <div class="hr-sep"></div>
+
+    <div class="about-box">
+      <b>رحلة التعافي</b> أداة شخصية لمتابعة أعراض التعافي من ضغط العصب الوركي، وتساعدك على تسجيل تقدمك اليومي وتحضير ملخص لطبيبك. كل البيانات تُحفظ فقط على جهازك (localStorage) ولا تُرسل لأي خادم. هذه الأداة لا تُغني عن الاستشارة الطبية.
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: DAY DETAIL ============ -->
+<div class="modal-overlay hidden" id="modal-day">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h3 id="day-modal-title">—</h3>
+      <button class="modal-close" data-close-modal="modal-day">✕</button>
+    </div>
+    <div id="day-modal-body"></div>
+  </div>
+</div>
+
+<!-- ============ MODAL: CONFIRM ============ -->
+<div class="modal-overlay center hidden" id="modal-confirm">
+  <div class="modal-panel" style="border-radius:var(--radius-lg);">
+    <h3 id="confirm-title" style="font-size:1rem; font-weight:800;">تأكيد</h3>
+    <p id="confirm-body" style="font-size:.85rem; color:var(--text-secondary); margin-top:.5rem; line-height:1.7;"></p>
+    <div class="settings-row" style="margin-top:1.1rem;">
+      <button class="btn btn-secondary" id="confirm-cancel">إلغاء</button>
+      <button class="btn btn-danger" id="confirm-ok">تأكيد</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: CELEBRATE ============ -->
+<div class="modal-overlay center hidden" id="modal-celebrate">
+  <div class="modal-panel celebrate-panel">
+    <div class="celebrate-emoji" id="celebrate-emoji">🏆</div>
+    <div class="celebrate-title">إنجاز جديد! 🎉</div>
+    <div class="celebrate-title" id="celebrate-name" style="font-size:1rem; margin-top:.2rem;">—</div>
+    <div class="celebrate-desc" id="celebrate-desc">—</div>
+    <button class="btn btn-primary" id="btn-celebrate-close" style="margin-top:1.3rem;">رائع، استمر! 💪</button>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   CONSTANTS & METADATA
+   ============================================================ */
+var STORAGE_KEY = 'sciaticRecoveryData_v1';
+var MAX_WALK = 500;   // meters, normalization cap for scoring
+var MAX_STAND = 30;   // minutes, normalization cap for scoring
+var DEFAULT_APPOINTMENT = '2026-09-26';
+var DEFAULT_NAME = 'Hussein';
+
+var WEIGHTS = { pain:.25, walk:.15, stand:.10, sleep:.10, sensation:.15, weakness:.15, med:.10 };
+var SLEEP_SCORE = { good:100, medium:60, poor:20 };
+var SENSATION_SCORE = { calm:100, pins:72, pain:52, mixed_pain_pins:42, mixed_numb_pins:28, numbness:22 };
+var WEAKNESS_SCORE = { normal:100, mild:55, noticeable:15 };
+var MED_SCORE = { yes:100, no:35 };
+
+var SENSATION_META = {
+  pain:            { ar:'ألم فقط',            en:'Pain only',                         emoji:'🔥'  },
+  numbness:        { ar:'خدر فقط',            en:'Numbness only',                     emoji:'😶'  },
+  pins:            { ar:'وخز فقط',            en:'Pins &amp; Needles only',           emoji:'⚡'  },
+  mixed_pain_pins: { ar:'ألم + وخز',          en:'Mixed: Pain + Pins &amp; Needles',  emoji:'🔥⚡' },
+  mixed_numb_pins: { ar:'خدر + وخز',          en:'Mixed: Numbness + Pins &amp; Needles', emoji:'😶⚡' },
+  calm:            { ar:'يوم هادئ',           en:'Calm day',                          emoji:'✅'  }
+};
+var SENSATION_ORDER = ['calm','pins','pain','mixed_pain_pins','mixed_numb_pins','numbness'];
+
+var TRIGGER_META = {
+  sitting:  { ar:'الجلوس لفترة طويلة', en:'Prolonged sitting',  emoji:'🪑' },
+  walking:  { ar:'المشي',              en:'Walking',            emoji:'🚶' },
+  standing: { ar:'الوقوف لفترة طويلة', en:'Prolonged standing', emoji:'🧍' },
+  none:     { ar:'لا يوجد سبب واضح',   en:'No clear trigger',   emoji:'❔' },
+  mixed:    { ar:'أسباب متعددة',       en:'Mixed triggers',     emoji:'🔀' }
+};
+var TRIGGER_ORDER = ['sitting','walking','standing','mixed','none'];
+
+var WEAKNESS_META = {
+  normal:     { ar:'طبيعي',  en:'Normal',     status:'good', emoji:'🟢' },
+  mild:       { ar:'خفيف',   en:'Mild',       status:'warn', emoji:'🟡' },
+  noticeable: { ar:'ملحوظ',  en:'Noticeable', status:'bad',  emoji:'🔴' }
+};
+var SLEEP_META = {
+  good:   { ar:'جيدة',   en:'Good',   emoji:'😴', status:'good' },
+  medium: { ar:'متوسطة', en:'Medium', emoji:'😐', status:'warn' },
+  poor:   { ar:'سيئة',   en:'Poor',   emoji:'😣', status:'bad'  }
+};
+
+var MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var WEEKDAYS_AR = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+var WEEKDAYS_SHORT = ['ح','ن','ث','ر','خ','ج','س'];
+
+var MILESTONE_DEFS = [
+  { key:'walk100',    emoji:'👣', title:'أول 100 متر مشي',                en:'First 100m walked' },
+  { key:'walk200',    emoji:'🚶', title:'أول 200 متر مشي',                en:'First 200m walked' },
+  { key:'walk300',    emoji:'🏃', title:'أول 300 متر مشي',                en:'First 300m walked' },
+  { key:'walk500',    emoji:'🏆', title:'أول 500 متر مشي',                en:'First 500m walked' },
+  { key:'calmDay',    emoji:'✅', title:'أول يوم هادئ بلا أعراض',          en:'First calm day' },
+  { key:'painBelow5', emoji:'📉', title:'الألم أقل من 5 لأول مرة',        en:'Pain below 5' },
+  { key:'medStreak7', emoji:'💊', title:'7 أيام التزام متواصل بالدواء',   en:'7-day medication streak' },
+  { key:'week1Complete', emoji:'🗓️', title:'إكمال الأسبوع الأول من التتبع', en:'First week completed' }
+];
+
+var CONFETTI_COLORS = ['#0d9488','#f59e0b','#e34948','#4a3aa7','#2a78d6','#16a34a'];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+var DB = null;
+var charts = {}; // Chart.js instance registry
+var currentView = 'today';
+var currentFormDate = null;
+var currentMetricTab = 'pain';
+var calMonthCursor = null; // {y,m}
+var milestoneQueue = [];
+
+/* ============================================================
+   STORAGE
+   ============================================================ */
+function defaultDB(){
+  return {
+    version:1,
+    settings:{ patientName:DEFAULT_NAME, startDate:null, appointmentDate:DEFAULT_APPOINTMENT, createdAt:new Date().toISOString() },
+    entries:{},
+    milestones:{}
+  };
+}
+function loadDB(){
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return defaultDB();
+    var parsed = JSON.parse(raw);
+    if(!parsed || typeof parsed!=='object') return defaultDB();
+    parsed.settings = Object.assign(defaultDB().settings, parsed.settings||{});
+    parsed.entries = parsed.entries || {};
+    parsed.milestones = parsed.milestones || {};
+    return parsed;
+  }catch(e){
+    console.error('Failed to load data, starting fresh.', e);
+    return defaultDB();
+  }
+}
+function saveDB(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
+    return true;
+  }catch(e){
+    console.error('Failed to save data', e);
+    showToast('تعذّر حفظ البيانات — تحقق من مساحة التخزين', 'err');
+    return false;
+  }
+}
+
+/* ============================================================
+   DATE HELPERS  (all dates as 'YYYY-MM-DD' strings, local time)
+   ============================================================ */
+function pad(n){ return String(n).padStart(2,'0'); }
+function parseDate(s){ var p=s.split('-'); return new Date(parseInt(p[0],10), parseInt(p[1],10)-1, parseInt(p[2],10)); }
+function formatDate(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function todayStr(){ return formatDate(new Date()); }
+function addDays(dateStr, n){ var d=parseDate(dateStr); d.setDate(d.getDate()+n); return formatDate(d); }
+function daysBetween(a,b){ return Math.round((parseDate(b)-parseDate(a))/86400000); }
+function formatDisplayDate(dateStr){
+  var d = parseDate(dateStr);
+  return WEEKDAYS_AR[d.getDay()]+'، '+d.getDate()+' '+MONTHS_AR[d.getMonth()]+' '+d.getFullYear();
+}
+function formatShortDate(dateStr){
+  var d = parseDate(dateStr);
+  return pad(d.getDate())+'/'+pad(d.getMonth()+1);
+}
+function formatMedDate(dateStr){
+  var d = parseDate(dateStr);
+  return d.getDate()+' '+MONTHS_AR[d.getMonth()]+' '+d.getFullYear();
+}
+function escapeHtml(str){
+  return String(str==null?'':str).replace(/[&<>"']/g, function(c){
+    return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c];
+  });
+}
+function cssVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+/* ============================================================
+   ENTRIES HELPERS
+   ============================================================ */
+function sortedEntries(){
+  return Object.keys(DB.entries).sort().map(function(k){ return DB.entries[k]; });
+}
+function entryCount(){ return Object.keys(DB.entries).length; }
+
+function computeWeekNumber(dateStr){
+  if(!DB.settings.startDate) return 1;
+  var diff = daysBetween(DB.settings.startDate, dateStr);
+  if(diff<0) diff=0;
+  return Math.floor(diff/7)+1;
+}
+function weekRange(weekNum){
+  var start = addDays(DB.settings.startDate, (weekNum-1)*7);
+  var end = addDays(start, 6);
+  return { start:start, end:end };
+}
+function groupByWeek(entries){
+  var groups = {};
+  entries.forEach(function(e){
+    var w = computeWeekNumber(e.date);
+    (groups[w] = groups[w] || []).push(e);
+  });
+  return groups;
+}
+
+/* ============================================================
+   RECOVERY SCORE
+   ============================================================ */
+function computeDailyScore(entry){
+  var painScore = ((10 - entry.legPain) / 9) * 100;
+  var walkScore = Math.min(entry.walkingDistance / MAX_WALK, 1) * 100;
+  var standScore = Math.min(entry.standingDuration / MAX_STAND, 1) * 100;
+  var sleepScore = SLEEP_SCORE[entry.sleepQuality] != null ? SLEEP_SCORE[entry.sleepQuality] : 60;
+  var sensationScore = SENSATION_SCORE[entry.sensation] != null ? SENSATION_SCORE[entry.sensation] : 50;
+  var weaknessScore = WEAKNESS_SCORE[entry.weakness] != null ? WEAKNESS_SCORE[entry.weakness] : 100;
+  var medScore = MED_SCORE[entry.medication] != null ? MED_SCORE[entry.medication] : 35;
+
+  var total = painScore*WEIGHTS.pain + walkScore*WEIGHTS.walk + standScore*WEIGHTS.stand +
+              sleepScore*WEIGHTS.sleep + sensationScore*WEIGHTS.sensation + weaknessScore*WEIGHTS.weakness +
+              medScore*WEIGHTS.med;
+  return Math.round(Math.max(0, Math.min(100, total)));
+}
+function weekAverageScore(entries){
+  if(!entries || !entries.length) return null;
+  var sum = entries.reduce(function(acc,e){ return acc + computeDailyScore(e); }, 0);
+  return Math.round(sum / entries.length);
+}
+function average(arr){
+  if(!arr.length) return 0;
+  return arr.reduce(function(a,b){ return a+b; },0) / arr.length;
+}
+
+/* ============================================================
+   WARNINGS ENGINE  (re-derived from full history every time)
+   ============================================================ */
+function computeWarnings(sorted){
+  var warnings = [];
+  for(var i=0;i<sorted.length;i++){
+    var cur = sorted[i];
+
+    // 1) Pain increased 3 consecutive logged days
+    if(i>=2){
+      var a=sorted[i-2], b=sorted[i-1], c=cur;
+      if(c.legPain > b.legPain && b.legPain > a.legPain){
+        warnings.push({ date:c.date, type:'painIncreasing',
+          title:'الألم في ازدياد', icon:'📈',
+          desc:'مستوى الألم يزداد منذ 3 أيام متتالية ('+a.legPain+' ← '+b.legPain+' ← '+c.legPain+'). راقب الوضع، وإذا استمر التزايد يُفضّل التواصل مع طبيبك.' });
+      }
+    }
+    // 2) New numbness appeared (wasn't present in up to 3 prior logged days)
+    var curHasNumb = (cur.sensation === 'numbness' || cur.sensation === 'mixed_numb_pins');
+    if(curHasNumb){
+      var lookback = sorted.slice(Math.max(0,i-3), i);
+      var priorHadNumb = lookback.some(function(e){ return e.sensation==='numbness' || e.sensation==='mixed_numb_pins'; });
+      if(!priorHadNumb){
+        warnings.push({ date:cur.date, type:'newNumbness',
+          title:'ظهور خدر جديد', icon:'😶',
+          desc:'ظهر إحساس بالخدر لم يكن موجوداً بالأيام السابقة. الخدر قد يشير إلى تأثر العصب، يُنصح بإخبار طبيبك بذلك.' });
+      }
+    }
+    // 3) Leg weakness jumped from Normal to Noticeable
+    if(i>=1){
+      var prev = sorted[i-1];
+      if(cur.weakness==='noticeable' && prev.weakness==='normal'){
+        warnings.push({ date:cur.date, type:'weaknessJump',
+          title:'زيادة ملحوظة في ضعف الساق', icon:'⚠️',
+          desc:'انتقل ضعف الساق من طبيعي إلى ملحوظ خلال يوم واحد. هذا التغيّر المفاجئ يستحق اهتماماً طبياً.' });
+      }
+    }
+    // 4) Medication missed 2+ consecutive days (flag once, at the 2nd miss)
+    if(i>=1){
+      var p2 = sorted[i-1];
+      var streakIsTwo = cur.medication==='no' && p2.medication==='no' && (i<2 || sorted[i-2].medication!=='no');
+      if(streakIsTwo){
+        warnings.push({ date:cur.date, type:'medMissed',
+          title:'انقطاع في تناول الدواء', icon:'💊',
+          desc:'لم يُسجَّل تناول الدواء ليومين متتاليين أو أكثر. الالتزام بالدواء مهم لدعم تعافي العصب.' });
+      }
+    }
+  }
+  return warnings;
+}
+function activeWarnings(sorted){
+  if(!sorted.length) return [];
+  var lastDate = sorted[sorted.length-1].date;
+  return computeWarnings(sorted).filter(function(w){ return w.date===lastDate; });
+}
+
+/* ============================================================
+   MILESTONES
+   ============================================================ */
+function recomputeMilestones(sorted){
+  var m = {};
+  var walkThresholds = [['walk100',100],['walk200',200],['walk300',300],['walk500',500]];
+  walkThresholds.forEach(function(pair){
+    var hit = sorted.find(function(e){ return e.walkingDistance >= pair[1]; });
+    if(hit) m[pair[0]] = { achieved:true, date:hit.date };
+  });
+  var calm = sorted.find(function(e){ return e.sensation==='calm'; });
+  if(calm) m.calmDay = { achieved:true, date:calm.date };
+
+  var painLow = sorted.find(function(e){ return e.legPain <= 4; });
+  if(painLow) m.painBelow5 = { achieved:true, date:painLow.date };
+
+  for(var i=0;i<sorted.length;i++){
+    if(i>=6){
+      var window7 = sorted.slice(i-6, i+1);
+      if(window7.every(function(e){ return e.medication==='yes'; })){
+        m.medStreak7 = { achieved:true, date:sorted[i].date };
+        break;
+      }
+    }
+  }
+  if(sorted.length >= 7) m.week1Complete = { achieved:true, date:sorted[6].date };
+
+  return m;
+}
+function diffNewMilestones(oldM, newM){
+  var fresh = [];
+  MILESTONE_DEFS.forEach(function(def){
+    if(newM[def.key] && !oldM[def.key]) fresh.push(def);
+  });
+  return fresh;
+}
+
+/* ============================================================
+   STREAK
+   ============================================================ */
+function computeStreak(sorted){
+  if(!sorted.length) return 0;
+  var lastDate = sorted[sorted.length-1].date;
+  var gapFromToday = daysBetween(lastDate, todayStr());
+  if(gapFromToday > 1) return 0; // streak broken (missed a day or more)
+  var set = {}; sorted.forEach(function(e){ set[e.date]=true; });
+  var count = 0;
+  var cursor = lastDate;
+  while(set[cursor]){ count++; cursor = addDays(cursor, -1); }
+  return count;
+}
+
+/* ============================================================
+   INSIGHT GENERATOR (rule-based, deterministic)
+   ============================================================ */
+function generateInsight(curEntries, prevEntries){
+  var lines = [];
+  var curScore = weekAverageScore(curEntries);
+  var prevScore = weekAverageScore(prevEntries);
+
+  if(prevScore==null){
+    lines.push('هذا أول أسبوع لك في التتبع — استمر بالتسجيل يومياً وستبدأ برؤية تحليل مقارن من الأسبوع القادم. 🌱');
+  } else {
+    var delta = curScore - prevScore;
+    if(delta > 8) lines.push('هذا الأسبوع كان أفضل بوضوح مقارنة بالأسبوع الماضي 👏 استمر بنفس النهج.');
+    else if(delta > 2) lines.push('هناك تحسّن طفيف مقارنة بالأسبوع الماضي.');
+    else if(delta >= -2) lines.push('وضعك هذا الأسبوع مستقر مقارنة بالأسبوع الماضي.');
+    else if(delta >= -8) lines.push('هناك تراجع بسيط هذا الأسبوع، وهذا وارد ضمن رحلة التعافي ولا يستدعي قلقاً كبيراً.');
+    else lines.push('لاحظنا تراجعاً واضحاً هذا الأسبوع. حاول عدم القلق الزائد، لكن يُفضّل مشاركة هذه الملاحظة مع طبيبك في الزيارة القادمة.');
+  }
+
+  if(curEntries.length){
+    var painAvg = average(curEntries.map(function(e){return e.legPain;})).toFixed(1);
+    if(prevEntries && prevEntries.length){
+      var prevPainAvg = average(prevEntries.map(function(e){return e.legPain;})).toFixed(1);
+      lines.push('متوسط الألم هذا الأسبوع '+painAvg+'/10 مقابل '+prevPainAvg+'/10 الأسبوع الماضي.');
+    } else {
+      lines.push('متوسط الألم هذا الأسبوع '+painAvg+'/10.');
+    }
+
+    var maxWalk = Math.max.apply(null, curEntries.map(function(e){return e.walkingDistance;}));
+    if(maxWalk>0) lines.push('أقصى مسافة مشي وصلت إليها هذا الأسبوع: '+maxWalk+' متر.');
+
+    var counts = {};
+    curEntries.forEach(function(e){ counts[e.sensation]=(counts[e.sensation]||0)+1; });
+    var domKey = Object.keys(counts).sort(function(a,b){return counts[b]-counts[a];})[0];
+    if(domKey){
+      var meta = SENSATION_META[domKey];
+      var s = 'الإحساس السائد هذا الأسبوع: '+meta.emoji+' '+meta.ar+'.';
+      if(domKey==='numbness' || domKey==='mixed_numb_pins') s += ' لأن الخدر قد يرتبط بتأثر العصب، من الجيد إخبار طبيبك عنه في الزيارة القادمة.';
+      lines.push(s);
+    }
+
+    var medYes = curEntries.filter(function(e){return e.medication==='yes';}).length;
+    var adherence = Math.round((medYes/curEntries.length)*100);
+    if(adherence<100) lines.push('تم الالتزام بالدواء في '+adherence+'% فقط من أيام هذا الأسبوع — حاول الالتزام أكثر لدعم التعافي. 💊');
+    else lines.push('التزمت بالدواء طوال أيام هذا الأسبوع 💊👏');
+  }
+
+  var closing = prevScore!=null && (curScore-prevScore) < -8
+    ? 'لا تتردد بالتواصل مع طبيبك إذا شعرت بالقلق تجاه أي تغيّر في أعراضك.'
+    : 'استمر بالتسجيل كل ليلة — كل يوم توثقه يقرّبك من صورة أوضح لتعافيك. 🌟';
+  lines.push(closing);
+
+  return lines;
+}
+
+/* ============================================================
+   TOASTS
+   ============================================================ */
+function showToast(msg, type){
+  var container = document.getElementById('toast-container');
+  var el = document.createElement('div');
+  el.className = 'toast' + (type==='err' ? ' err' : '');
+  el.textContent = msg;
+  container.appendChild(el);
+  setTimeout(function(){
+    el.classList.add('out');
+    setTimeout(function(){ el.remove(); }, 250);
+  }, 2600);
+}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+function openModal(id){ document.getElementById(id).classList.remove('hidden'); document.body.style.overflow='hidden'; }
+function closeModal(id){ document.getElementById(id).classList.add('hidden'); document.body.style.overflow=''; }
+document.querySelectorAll('[data-close-modal]').forEach(function(btn){
+  btn.addEventListener('click', function(){ closeModal(btn.getAttribute('data-close-modal')); });
+});
+document.querySelectorAll('.modal-overlay').forEach(function(ov){
+  ov.addEventListener('click', function(e){ if(e.target===ov) closeModal(ov.id); });
+});
+document.addEventListener('keydown', function(e){
+  if(e.key==='Escape'){
+    document.querySelectorAll('.modal-overlay:not(.hidden)').forEach(function(ov){ closeModal(ov.id); });
+  }
+});
+
+var confirmResolver = null;
+function askConfirm(title, body){
+  document.getElementById('confirm-title').textContent = title;
+  document.getElementById('confirm-body').textContent = body;
+  openModal('modal-confirm');
+  return new Promise(function(resolve){ confirmResolver = resolve; });
+}
+document.getElementById('confirm-ok').addEventListener('click', function(){
+  closeModal('modal-confirm'); if(confirmResolver) confirmResolver(true); confirmResolver=null;
+});
+document.getElementById('confirm-cancel').addEventListener('click', function(){
+  closeModal('modal-confirm'); if(confirmResolver) confirmResolver(false); confirmResolver=null;
+});
+
+/* ============================================================
+   CELEBRATION
+   ============================================================ */
+function processMilestoneQueue(){
+  if(!milestoneQueue.length) return;
+  var def = milestoneQueue.shift();
+  document.getElementById('celebrate-emoji').textContent = def.emoji;
+  document.getElementById('celebrate-name').textContent = def.title;
+  document.getElementById('celebrate-desc').textContent = def.en;
+  openModal('modal-celebrate');
+  launchConfetti();
+}
+document.getElementById('btn-celebrate-close').addEventListener('click', function(){
+  closeModal('modal-celebrate');
+  setTimeout(processMilestoneQueue, 250);
+});
+function launchConfetti(){
+  var count = 26;
+  for(var i=0;i<count;i++){
+    var el = document.createElement('div');
+    el.className = 'confetti';
+    var angle = Math.random()*Math.PI*2;
+    var dist = 90 + Math.random()*180;
+    var x = Math.cos(angle)*dist, y = Math.sin(angle)*dist - 60;
+    el.style.background = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
+    el.style.setProperty('--tx', x+'px');
+    el.style.setProperty('--ty', y+'px');
+    el.style.transform = 'translate(-50%,-50%) rotate(0deg)';
+    el.style.opacity = '1';
+    el.style.transition = 'transform 1.1s cubic-bezier(.15,.75,.4,1), opacity 1.1s ease';
+    document.body.appendChild(el);
+    (function(node,tx,ty){
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          node.style.transform = 'translate(calc(-50% + '+tx+'px), calc(-50% + '+ty+'px)) rotate('+(Math.random()*520-260)+'deg)';
+          node.style.opacity = '0';
+        });
+      });
+      setTimeout(function(){ node.remove(); }, 1200);
+    })(el,x,y);
+  }
+}
+
+/* ============================================================
+   THEME
+   ============================================================ */
+function applyTheme(theme){
+  if(theme==='dark' || theme==='light') document.documentElement.setAttribute('data-theme', theme);
+  else document.documentElement.removeAttribute('data-theme');
+  document.getElementById('btn-theme-toggle').textContent = isDarkActive() ? '☀️' : '🌙';
+}
+function isDarkActive(){
+  var t = document.documentElement.getAttribute('data-theme');
+  if(t==='dark') return true;
+  if(t==='light') return false;
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+document.getElementById('btn-theme-toggle').addEventListener('click', function(){
+  var next = isDarkActive() ? 'light' : 'dark';
+  applyTheme(next);
+  try{ localStorage.setItem('sciaticTheme', next); }catch(e){}
+  renderCurrentView(); // rebuild charts with new colors
+});
+(function initTheme(){
+  var saved = null;
+  try{ saved = localStorage.getItem('sciaticTheme'); }catch(e){}
+  applyTheme(saved);
+})();
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function switchView(view){
+  currentView = view;
+  document.querySelectorAll('.view').forEach(function(v){ v.classList.add('hidden'); });
+  document.getElementById('view-'+view).classList.remove('hidden');
+  document.querySelectorAll('.nav-btn').forEach(function(btn){
+    btn.classList.toggle('active', btn.getAttribute('data-view')===view);
+  });
+  window.scrollTo(0,0);
+  renderCurrentView();
+}
+document.querySelectorAll('.nav-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){ switchView(btn.getAttribute('data-view')); });
+});
+function renderCurrentView(){
+  if(currentView==='today') renderToday();
+  else if(currentView==='dashboard') renderDashboard();
+  else if(currentView==='journey') renderJourney();
+  else if(currentView==='report') renderReport();
+}
+
+/* ============================================================
+   TODAY VIEW
+   ============================================================ */
+function renderToday(){
+  var d = new Date();
+  document.getElementById('today-datestr').textContent = formatDisplayDate(todayStr());
+  document.getElementById('today-greeting').textContent = 'مرحباً '+escapeHtml(DB.settings.patientName||DEFAULT_NAME)+' 👋';
+
+  var dayBadge = document.getElementById('today-daybadge');
+  if(DB.settings.startDate){
+    var dayNum = daysBetween(DB.settings.startDate, todayStr())+1;
+    dayBadge.textContent = 'اليوم '+dayNum;
+  } else {
+    dayBadge.textContent = 'ابدأ اليوم';
+  }
+
+  var apptEl = document.getElementById('today-appt-text');
+  var daysLeft = daysBetween(todayStr(), DB.settings.appointmentDate);
+  if(daysLeft>1) apptEl.textContent = 'متبقّي '+daysLeft+' يوم لموعد الطبيب ('+formatMedDate(DB.settings.appointmentDate)+')';
+  else if(daysLeft===1) apptEl.textContent = 'موعد الطبيب غداً!';
+  else if(daysLeft===0) apptEl.textContent = 'موعدك مع الطبيب اليوم! 🩺';
+  else apptEl.textContent = 'موعدك كان منذ '+Math.abs(daysLeft)+' يوم';
+
+  var body = document.getElementById('today-body');
+  var todayEntry = DB.entries[todayStr()];
+
+  if(currentFormDate){
+    renderLogForm(body, currentFormDate);
+  } else if(todayEntry){
+    renderSnapshot(body, todayEntry);
+  } else if(entryCount()===0){
+    body.innerHTML =
+      '<div class="card welcome-card">'+
+        '<div class="emoji">🌱</div>'+
+        '<h2>ابدأ رحلة التعافي</h2>'+
+        '<p>سجّل يومك الأول الآن — يستغرق دقيقتين فقط، وسيساعدك على متابعة تقدمك وتحضير تقرير دقيق لطبيبك.</p>'+
+      '</div>'+
+      '<div id="today-form-slot" style="margin-top:1rem;"></div>';
+    renderLogForm(document.getElementById('today-form-slot'), todayStr());
+  } else {
+    renderLogForm(body, todayStr());
+  }
+}
+
+function renderSnapshot(container, entry){
+  var score = computeDailyScore(entry);
+  var sMeta = SENSATION_META[entry.sensation];
+  var wMeta = WEAKNESS_META[entry.weakness];
+  var slMeta = SLEEP_META[entry.sleepQuality];
+  var tMeta = TRIGGER_META[entry.trigger];
+
+  var html = '<div class="card">'+
+    '<div class="snapshot-head">'+
+      '<div><div style="font-weight:800; font-size:1rem;">تم تسجيل اليوم ✓</div>'+
+      '<div class="muted" style="font-size:.76rem; margin-top:.15rem;">درجة تعافي اليوم: <b class="num" style="color:var(--primary-strong)">'+score+'</b>/100</div></div>'+
+      '<div class="check">✓</div>'+
+    '</div>'+
+    '<div class="snapshot-grid">'+
+      snapItem('🚶', 'مسافة المشي', entry.walkingDistance+' <span class="unit">م</span>')+
+      snapItem('🔥', 'ألم الساق', entry.legPain+' <span class="unit">/10</span>')+
+      snapItem('🧍', 'مدة الوقوف', entry.standingDuration+' <span class="unit">د</span>')+
+      snapItem(slMeta.emoji, 'جودة النوم', slMeta.ar)+
+      snapItem(entry.medication==='yes'?'💊':'🚫', 'الدواء', entry.medication==='yes'?'نعم':'لا')+
+      snapItem(sMeta.emoji, 'الإحساس', sMeta.ar)+
+      snapItem('🦵', 'ضعف الساق', wMeta.ar)+
+      snapItem(tMeta.emoji, 'المسبب', tMeta.ar)+
+    '</div>'+
+    (entry.note ? '<div class="snap-note">📝 '+escapeHtml(entry.note)+'</div>' : '')+
+    '<button class="btn btn-secondary" id="btn-edit-today" style="margin-top:1rem;">✏️ تعديل تسجيل اليوم</button>'+
+  '</div>';
+  container.innerHTML = html;
+  document.getElementById('btn-edit-today').addEventListener('click', function(){
+    currentFormDate = entry.date;
+    renderToday();
+  });
+}
+function snapItem(emoji, label, valueHtml){
+  return '<div class="snap-item"><div class="k">'+emoji+' '+label+'</div><div class="v">'+valueHtml+'</div></div>';
+}
+
+/* ---- Log form ---- */
+var formState = {};
+function findPrefillSource(dateStr){
+  if(DB.entries[dateStr]) return DB.entries[dateStr];
+  var prior = Object.keys(DB.entries).filter(function(k){ return k < dateStr; }).sort();
+  if(prior.length) return DB.entries[prior[prior.length-1]];
+  return null;
+}
+function renderLogForm(container, dateStr){
+  var src = findPrefillSource(dateStr);
+  formState = src ? {
+    walkingDistance:src.walkingDistance, legPain:src.legPain, standingDuration:src.standingDuration,
+    sleepQuality:src.sleepQuality, medication:src.medication, sensation:src.sensation,
+    weakness:src.weakness, trigger:src.trigger, note: (dateStr===src.date ? src.note : '')
+  } : {
+    walkingDistance:0, legPain:5, standingDuration:0, sleepQuality:'medium', medication:'yes',
+    sensation:null, weakness:'normal', trigger:null, note:''
+  };
+
+  var isToday = dateStr===todayStr();
+  var editingOther = !isToday;
+
+  var html = '';
+  if(editingOther){
+    html += '<div class="edit-banner"><span>✏️ تعديل تسجيل يوم '+formatMedDate(dateStr)+'</span>'+
+            '<button id="btn-cancel-edit-date">إلغاء</button></div>';
+  }
+
+  html += '<div class="card stack" id="log-form">';
+
+  // Walking distance
+  html += field('🚶','مسافة المشي','Walking Distance',
+    '<div class="field-value"><span id="walk-value" class="num">'+formState.walkingDistance+'</span><span class="unit">متر</span></div>',
+    '<input type="range" id="slider-walk" min="0" max="1000" step="10" value="'+formState.walkingDistance+'">'+
+    '<div class="chip-row" id="walk-chips">'+[0,50,100,200,300,500,700].map(function(v){return chipPreset('walk-chip',v,v+'م');}).join('')+'</div>');
+
+  // Leg pain
+  html += field('🩹','ألم الساق','Leg Pain (1–10)',
+    '<div class="field-value"><span id="pain-value" class="num">'+formState.legPain+'</span><span class="unit">/10</span></div>',
+    '<div class="pain-face" id="pain-face">🙂</div>'+
+    '<input type="range" id="slider-pain" min="1" max="10" step="1" value="'+formState.legPain+'">'+
+    '<div class="pain-word" id="pain-word">—</div>');
+
+  // Standing duration
+  html += field('🧍','مدة الوقوف','Standing Duration',
+    '<div class="field-value"><span id="stand-value" class="num">'+formState.standingDuration+'</span><span class="unit">دقيقة</span></div>',
+    '<input type="range" id="slider-stand" min="0" max="120" step="5" value="'+formState.standingDuration+'">'+
+    '<div class="chip-row" id="stand-chips">'+[0,5,10,15,20,30,45,60].map(function(v){return chipPreset('stand-chip',v,v+'د');}).join('')+'</div>');
+
+  // Sleep quality
+  html += field('😴','جودة النوم','Sleep Quality','',
+    optionGrid('sleep', ['good','medium','poor'], SLEEP_META, formState.sleepQuality));
+
+  // Medication
+  html += field('💊','تناول الدواء اليوم','Medication Taken','',
+    '<div class="option-grid">'+
+      optionCardRaw('medication','yes','💊','نعم','Yes', formState.medication==='yes')+
+      optionCardRaw('medication','no','🚫','لا','No', formState.medication==='no')+
+    '</div>');
+
+  // Sensation
+  html += field('🧭','نوع الإحساس اليوم','Sensation Type','',
+    '<div class="option-grid">'+ SENSATION_ORDER.map(function(k){
+      var m=SENSATION_META[k];
+      return optionCardRaw('sensation',k,m.emoji,m.ar,m.en, formState.sensation===k, k==='calm');
+    }).join('') +'</div>');
+
+  // Weakness
+  html += field('🦵','ضعف الساق','Leg Weakness','',
+    optionGrid('weakness', ['normal','mild','noticeable'], WEAKNESS_META, formState.weakness));
+
+  // Trigger
+  html += field('🎯','مسبب الألم اليوم','Pain Trigger','',
+    '<div class="option-grid">'+ TRIGGER_ORDER.map(function(k){
+      var m=TRIGGER_META[k];
+      return optionCardRaw('trigger',k,m.emoji,m.ar,m.en, formState.trigger===k);
+    }).join('') +'</div>');
+
+  // Note
+  html += field('📝','ملاحظة (اختياري)','Note','',
+    '<textarea id="note-input" maxlength="200" placeholder="أضف ملاحظة قصيرة عن يومك...">'+escapeHtml(formState.note||'')+'</textarea>'+
+    '<div class="char-count"><span id="note-counter">'+(formState.note||'').length+'</span>/200</div>');
+
+  html += '</div>'; // .card
+
+  html += '<div class="save-bar"><button class="btn btn-primary" id="btn-save-entry">'+
+          (editingOther? '💾 حفظ التعديل' : '✅ حفظ تسجيل اليوم')+'</button></div>';
+
+  container.innerHTML = html;
+  wireFormEvents(dateStr, editingOther);
+}
+function field(icon, labelAr, labelEn, valueHtml, controlsHtml){
+  return '<div class="field">'+
+    '<div class="field-head"><div class="field-label"><span class="ico">'+icon+'</span>'+labelAr+' <span class="en-label">'+labelEn+'</span></div>'+valueHtml+'</div>'+
+    controlsHtml+
+  '</div>';
+}
+function chipPreset(cls, value, label){
+  return '<button type="button" class="chip '+cls+'" data-value="'+value+'">'+label+'</button>';
+}
+function optionGrid(group, keys, metaMap, selected){
+  return '<div class="option-grid">'+ keys.map(function(k){
+    var m = metaMap[k];
+    return optionCardRaw(group, k, m.emoji, m.ar, m.en, selected===k);
+  }).join('') +'</div>';
+}
+function optionCardRaw(group, value, emoji, ar, en, isSelected, wide){
+  return '<button type="button" class="option-card'+(isSelected?' selected':'')+(wide?' wide':'')+'" data-group="'+group+'" data-value="'+value+'">'+
+    '<span class="emoji">'+emoji+'</span><span class="lbl">'+ar+'</span><span class="sub">'+en+'</span>'+
+  '</button>';
+}
+
+function updateSliderFill(slider){
+  var min = parseFloat(slider.min), max = parseFloat(slider.max), val = parseFloat(slider.value);
+  var pct = ((val-min)/(max-min))*100;
+  var color = slider.id==='slider-pain' ? painColor(val) : cssVar('--primary-strong');
+  slider.style.background = 'linear-gradient(to right, '+color+' 0%, '+color+' '+pct+'%, var(--border) '+pct+'%, var(--border) 100%)';
+}
+function painColor(v){
+  if(v<=2) return '#16a34a';
+  if(v<=4) return '#65a30d';
+  if(v<=6) return '#eab308';
+  if(v<=8) return '#f97316';
+  return '#dc2626';
+}
+function painWord(v){
+  if(v<=2) return 'خفيف جداً';
+  if(v<=4) return 'خفيف';
+  if(v<=6) return 'متوسط';
+  if(v<=8) return 'شديد';
+  return 'شديد جداً';
+}
+function painFace(v){
+  if(v<=2) return '😀';
+  if(v<=4) return '🙂';
+  if(v<=6) return '😐';
+  if(v<=8) return '😣';
+  return '😖';
+}
+
+function wireFormEvents(dateStr, editingOther){
+  var walkSlider = document.getElementById('slider-walk');
+  var painSlider = document.getElementById('slider-pain');
+  var standSlider = document.getElementById('slider-stand');
+
+  function syncWalk(){ formState.walkingDistance = parseInt(walkSlider.value,10); document.getElementById('walk-value').textContent = formState.walkingDistance; updateSliderFill(walkSlider); highlightChipPreset('walk-chips', formState.walkingDistance); }
+  function syncStand(){ formState.standingDuration = parseInt(standSlider.value,10); document.getElementById('stand-value').textContent = formState.standingDuration; updateSliderFill(standSlider); highlightChipPreset('stand-chips', formState.standingDuration); }
+  function syncPain(){
+    formState.legPain = parseInt(painSlider.value,10);
+    document.getElementById('pain-value').textContent = formState.legPain;
+    document.getElementById('pain-word').textContent = painWord(formState.legPain);
+    document.getElementById('pain-face').textContent = painFace(formState.legPain);
+    updateSliderFill(painSlider);
+  }
+
+  walkSlider.addEventListener('input', syncWalk);
+  standSlider.addEventListener('input', syncStand);
+  painSlider.addEventListener('input', syncPain);
+  syncWalk(); syncStand(); syncPain();
+
+  document.querySelectorAll('.chip[data-value]').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var val = parseInt(chip.getAttribute('data-value'),10);
+      if(chip.parentElement.id==='walk-chips'){ walkSlider.value=val; syncWalk(); }
+      else if(chip.parentElement.id==='stand-chips'){ standSlider.value=val; syncStand(); }
+    });
+  });
+
+  document.querySelectorAll('.option-card[data-group]').forEach(function(card){
+    card.addEventListener('click', function(){
+      var group = card.getAttribute('data-group');
+      var value = card.getAttribute('data-value');
+      formState[group] = value;
+      document.querySelectorAll('.option-card[data-group="'+group+'"]').forEach(function(c){ c.classList.remove('selected'); });
+      card.classList.add('selected');
+    });
+  });
+
+  var noteInput = document.getElementById('note-input');
+  noteInput.addEventListener('input', function(){
+    formState.note = noteInput.value;
+    document.getElementById('note-counter').textContent = noteInput.value.length;
+  });
+
+  if(editingOther){
+    document.getElementById('btn-cancel-edit-date').addEventListener('click', function(){
+      currentFormDate = null;
+      renderToday();
+    });
+  }
+
+  document.getElementById('btn-save-entry').addEventListener('click', function(){ saveEntry(dateStr); });
+}
+function highlightChipPreset(containerId, value){
+  document.querySelectorAll('#'+containerId+' .chip').forEach(function(c){
+    c.classList.toggle('selected', parseInt(c.getAttribute('data-value'),10)===value);
+  });
+}
+
+function saveEntry(dateStr){
+  if(!formState.sensation || !formState.trigger){
+    showToast('يرجى اختيار نوع الإحساس ومسبب الألم', 'err');
+    if(!formState.sensation) flashError('sensation');
+    if(!formState.trigger) flashError('trigger');
+    return;
+  }
+  var entry = {
+    date:dateStr,
+    walkingDistance:formState.walkingDistance,
+    legPain:formState.legPain,
+    standingDuration:formState.standingDuration,
+    sleepQuality:formState.sleepQuality,
+    medication:formState.medication,
+    sensation:formState.sensation,
+    weakness:formState.weakness,
+    trigger:formState.trigger,
+    note:(formState.note||'').trim(),
+    updatedAt:new Date().toISOString()
+  };
+  DB.entries[dateStr] = entry;
+
+  var allDates = Object.keys(DB.entries).sort();
+  DB.settings.startDate = allDates[0];
+
+  var oldMilestones = DB.milestones;
+  var newMilestones = recomputeMilestones(sortedEntries());
+  DB.milestones = newMilestones;
+
+  saveDB();
+
+  var fresh = diffNewMilestones(oldMilestones, newMilestones);
+  currentFormDate = null;
+
+  if(dateStr===todayStr()){
+    showToast('تم حفظ تسجيل اليوم بنجاح ✓');
+    renderToday();
+  } else {
+    showToast('تم حفظ التعديل بنجاح ✓');
+    switchView('journey');
+  }
+
+  if(fresh.length){
+    milestoneQueue = milestoneQueue.concat(fresh);
+    setTimeout(processMilestoneQueue, 500);
+  }
+}
+function flashError(group){
+  document.querySelectorAll('.option-card[data-group="'+group+'"]').forEach(function(c){
+    c.classList.add('error-flash');
+    setTimeout(function(){ c.classList.remove('error-flash'); }, 450);
+  });
+}
+
+/* ============================================================
+   DASHBOARD VIEW
+   ============================================================ */
+function findLatestWeekWithData(weeksMap){
+  var nums = Object.keys(weeksMap).map(Number).sort(function(a,b){return b-a;});
+  return nums.length ? weeksMap[nums[0]] : [];
+}
+function renderDashboard(){
+  var sorted = sortedEntries();
+  var emptyEl = document.getElementById('dash-empty');
+  var contentEl = document.getElementById('dash-content');
+  if(!sorted.length){
+    emptyEl.classList.remove('hidden'); contentEl.classList.add('hidden');
+    return;
+  }
+  emptyEl.classList.add('hidden'); contentEl.classList.remove('hidden');
+
+  var weeksMap = groupByWeek(sorted);
+  var curWeekNum = computeWeekNumber(todayStr());
+  var curWeekEntries = weeksMap[curWeekNum] || findLatestWeekWithData(weeksMap);
+  var effectiveWeekNum = curWeekEntries.length ? computeWeekNumber(curWeekEntries[0].date) : curWeekNum;
+  var week1Entries = weeksMap[1] || [];
+  var prevWeekEntries = weeksMap[effectiveWeekNum-1] || null;
+
+  // Ring
+  var ringScore = weekAverageScore(curWeekEntries) || 0;
+  var circumference = 2*Math.PI*52;
+  var ringEl = document.getElementById('ring-progress');
+  ringEl.style.strokeDasharray = circumference;
+  ringEl.style.strokeDashoffset = circumference * (1 - ringScore/100);
+  ringEl.style.stroke = ringScore>=70 ? cssVar('--success') : ringScore>=40 ? cssVar('--warning') : cssVar('--danger');
+  document.getElementById('ring-number').textContent = ringScore;
+
+  var trendEl = document.getElementById('ring-trend');
+  var week1Avg = weekAverageScore(week1Entries);
+  if(effectiveWeekNum<=1 || week1Avg==null){
+    trendEl.className = 'ring-trend trend-flat';
+    trendEl.textContent = 'الأسبوع الأول من التتبع — استمر لرؤية تقدمك 🌱';
+  } else {
+    var pct = week1Avg>0 ? Math.round(((ringScore-week1Avg)/week1Avg)*100) : 0;
+    if(pct>0){ trendEl.className='ring-trend trend-up'; trendEl.textContent='أنت أفضل بنسبة '+pct+'% مقارنة بالأسبوع الأول 📈'; }
+    else if(pct<0){ trendEl.className='ring-trend trend-down'; trendEl.textContent='أقل بنسبة '+Math.abs(pct)+'% مقارنة بالأسبوع الأول'; }
+    else { trendEl.className='ring-trend trend-flat'; trendEl.textContent='بنفس مستوى الأسبوع الأول'; }
+  }
+
+  // Warnings
+  var warns = activeWarnings(sorted);
+  var warnSection = document.getElementById('warnings-section');
+  if(warns.length){
+    warnSection.classList.remove('hidden');
+    document.getElementById('warnings-container').innerHTML = warns.map(function(w){
+      return '<div class="warning-card"><div class="ico">'+w.icon+'</div><div><div class="title">'+w.title+'</div><div class="desc">'+w.desc+'</div></div></div>';
+    }).join('');
+  } else {
+    warnSection.classList.add('hidden');
+  }
+
+  // Insight
+  document.getElementById('insight-text').innerHTML = generateInsight(curWeekEntries, prevWeekEntries).map(function(l){ return '<p>'+escapeHtml(l)+'</p>'; }).join('');
+
+  // Trend chart tabs
+  document.querySelectorAll('#metric-tabs .tab-btn').forEach(function(btn){
+    btn.classList.toggle('active', btn.getAttribute('data-metric')===currentMetricTab);
+    btn.onclick = function(){ currentMetricTab = btn.getAttribute('data-metric'); renderDashboard(); };
+  });
+  renderTrendChart('trendChart', sorted, currentMetricTab);
+
+  // Sensation bars (current week)
+  renderFrequencyBars('sensation-bars', curWeekEntries, 'sensation', SENSATION_META, SENSATION_ORDER);
+
+  // Adherence chart per week
+  renderAdherenceChart('adherenceChart', weeksMap);
+
+  // Week comparison cards
+  renderWeekCards(weeksMap);
+
+  // Best / hardest day
+  var scored = sorted.map(function(e){ return { e:e, score:computeDailyScore(e) }; });
+  var best = scored.reduce(function(a,b){ return b.score>a.score?b:a; });
+  var hard = scored.reduce(function(a,b){ return b.score<a.score?b:a; });
+  document.getElementById('best-day-date').textContent = formatMedDate(best.e.date);
+  document.getElementById('best-day-score').textContent = best.score+'/100';
+  document.getElementById('hard-day-date').textContent = formatMedDate(hard.e.date);
+  document.getElementById('hard-day-score').textContent = hard.score+'/100';
+  document.getElementById('best-day-date').parentElement.onclick = function(){ openDayDetail(best.e.date); };
+  document.getElementById('hard-day-date').parentElement.onclick = function(){ openDayDetail(hard.e.date); };
+}
+
+function renderFrequencyBars(containerId, entries, field, metaMap, order){
+  var el = document.getElementById(containerId);
+  if(!entries.length){ el.innerHTML = '<div class="chart-empty"><div class="emoji">🧭</div>لا توجد بيانات لهذا الأسبوع بعد</div>'; return; }
+  var counts = {};
+  entries.forEach(function(e){ counts[e[field]] = (counts[e[field]]||0)+1; });
+  var total = entries.length;
+  var keys = order.filter(function(k){ return counts[k]>0; }).sort(function(a,b){ return counts[b]-counts[a]; });
+  el.innerHTML = keys.map(function(k){
+    var meta = metaMap[k];
+    var c = counts[k];
+    var pct = Math.round((c/total)*100);
+    return '<div class="freq-row"><span class="emoji">'+meta.emoji+'</span><span class="lbl">'+meta.ar+'</span>'+
+      '<span class="track"><span class="fill" data-pct="'+pct+'"></span></span><span class="pct num">'+c+' ('+pct+'%)</span></div>';
+  }).join('');
+  requestAnimationFrame(function(){
+    el.querySelectorAll('.fill').forEach(function(f){ f.style.width = f.getAttribute('data-pct')+'%'; });
+  });
+}
+
+function renderWeekCards(weeksMap){
+  var nums = Object.keys(weeksMap).map(Number).sort(function(a,b){return a-b;});
+  var html = nums.map(function(n){
+    var entries = weeksMap[n];
+    var range = weekRange(n);
+    var avgPain = average(entries.map(function(e){return e.legPain;})).toFixed(1);
+    var avgWalk = Math.round(average(entries.map(function(e){return e.walkingDistance;})));
+    var score = weekAverageScore(entries);
+    var medYes = entries.filter(function(e){return e.medication==='yes';}).length;
+    var adherence = Math.round((medYes/entries.length)*100);
+    var prevEntries = weeksMap[n-1];
+    var deltaHtml = '';
+    if(prevEntries){
+      var prevScore = weekAverageScore(prevEntries);
+      var d = score-prevScore;
+      var cls = d>0?'trend-up':(d<0?'trend-down':'trend-flat');
+      var arrow = d>0?'▲':(d<0?'▼':'—');
+      deltaHtml = '<div class="wk-delta '+cls+'">'+arrow+' '+Math.abs(d)+' نقطة عن الأسبوع السابق</div>';
+    }
+    return '<div class="week-card">'+
+      '<div class="wk-title">الأسبوع '+n+'</div>'+
+      '<div class="wk-range num">'+formatShortDate(range.start)+' – '+formatShortDate(range.end)+'</div>'+
+      '<div class="wk-stat"><span class="muted">الألم</span><b class="num">'+avgPain+'/10</b></div>'+
+      '<div class="wk-stat"><span class="muted">المشي</span><b class="num">'+avgWalk+'م</b></div>'+
+      '<div class="wk-stat"><span class="muted">الدواء</span><b class="num">'+adherence+'%</b></div>'+
+      '<div class="wk-stat"><span class="muted">الدرجة</span><b class="num">'+score+'/100</b></div>'+
+      deltaHtml+
+    '</div>';
+  }).join('');
+  document.getElementById('week-cards').innerHTML = html;
+}
+
+/* ---- Chart.js helpers ---- */
+function chartAvailable(){ return typeof Chart !== 'undefined'; }
+function destroyChart(id){ if(charts[id]){ charts[id].destroy(); delete charts[id]; } }
+function baseChartOptions(extra){
+  var opts = {
+    responsive:true, maintainAspectRatio:false, rtl:false, locale:'en-US',
+    interaction:{ mode:'index', intersect:false },
+    plugins:{ legend:{ display:false }, tooltip:{
+      backgroundColor: cssVar('--text-primary'), titleColor: cssVar('--bg'), bodyColor: cssVar('--bg'),
+      padding:10, cornerRadius:10, displayColors:false, titleFont:{family:"'Tajawal',sans-serif"}, bodyFont:{family:"'Tajawal',sans-serif"}
+    }},
+    scales:{
+      x:{ grid:{ display:false }, ticks:{ color:cssVar('--text-muted'), font:{size:10} } },
+      y:{ grid:{ color:cssVar('--chart-grid') }, ticks:{ color:cssVar('--text-muted'), font:{size:10} }, border:{display:false} }
+    }
+  };
+  return Object.assign(opts, extra||{});
+}
+var METRIC_DEFS = {
+  pain:  { label:'الألم (1-10)',  color:'--chart-pain',  get:function(e){return e.legPain;}, min:0, max:10 },
+  walk:  { label:'المشي (متر)',   color:'--chart-walk',  get:function(e){return e.walkingDistance;}, min:0 },
+  stand: { label:'الوقوف (دقيقة)',color:'--chart-stand', get:function(e){return e.standingDuration;}, min:0 },
+  score: { label:'درجة التعافي',  color:'--chart-score', get:function(e){return computeDailyScore(e);}, min:0, max:100 }
+};
+function renderTrendChart(canvasId, entries, metricKey){
+  var box = document.getElementById(canvasId+'-box');
+  destroyChart(canvasId);
+  if(!entries.length || !chartAvailable()){
+    ensureFallback(box, canvasId, !chartAvailable());
+    return;
+  }
+  restoreCanvas(box, canvasId);
+  var def = METRIC_DEFS[metricKey];
+  var color = cssVar(def.color);
+  var ctx = document.getElementById(canvasId).getContext('2d');
+  var gradient = ctx.createLinearGradient(0,0,0,220);
+  gradient.addColorStop(0, color+'55'); gradient.addColorStop(1, color+'02');
+  charts[canvasId] = new Chart(ctx, {
+    type:'line',
+    data:{ labels: entries.map(function(e){return formatShortDate(e.date);}),
+      datasets:[{ label:def.label, data:entries.map(def.get), borderColor:color, backgroundColor:gradient,
+        fill:true, tension:.35, pointRadius:entries.length>20?0:3, pointHoverRadius:6, pointBackgroundColor:color,
+        borderWidth:2.5 }] },
+    options: baseChartOptions({ scales:{
+      x:{ grid:{display:false}, ticks:{ color:cssVar('--text-muted'), font:{size:10}, maxRotation:0, autoSkip:true, maxTicksLimit:7 } },
+      y:{ suggestedMin:def.min, suggestedMax:def.max, grid:{color:cssVar('--chart-grid')}, ticks:{color:cssVar('--text-muted'), font:{size:10}}, border:{display:false} }
+    }})
+  });
+}
+function renderAdherenceChart(canvasId, weeksMap){
+  var box = document.getElementById(canvasId+'-box');
+  destroyChart(canvasId);
+  var nums = Object.keys(weeksMap).map(Number).sort(function(a,b){return a-b;});
+  if(!nums.length || !chartAvailable()){ ensureFallback(box, canvasId, !chartAvailable()); return; }
+  restoreCanvas(box, canvasId);
+  var data = nums.map(function(n){
+    var es = weeksMap[n];
+    var yes = es.filter(function(e){return e.medication==='yes';}).length;
+    return Math.round((yes/es.length)*100);
+  });
+  var ctx = document.getElementById(canvasId).getContext('2d');
+  charts[canvasId] = new Chart(ctx, {
+    type:'bar',
+    data:{ labels: nums.map(function(n){return 'أسبوع '+n;}),
+      datasets:[{ data:data, backgroundColor:cssVar('--primary'), borderRadius:8, maxBarThickness:46 }] },
+    options: baseChartOptions({ scales:{
+      x:{ grid:{display:false}, ticks:{color:cssVar('--text-muted'), font:{size:10}} },
+      y:{ suggestedMin:0, suggestedMax:100, grid:{color:cssVar('--chart-grid')}, ticks:{color:cssVar('--text-muted'), font:{size:10}, stepSize:20}, border:{display:false} }
+    }})
+  });
+}
+function ensureFallback(box, canvasId, libMissing){
+  var msg = libMissing
+    ? 'تعذّر تحميل مكتبة الرسوم البيانية (تحقق من الاتصال بالإنترنت عند أول استخدام)'
+    : 'لا توجد بيانات كافية بعد لعرض هذا الرسم';
+  box.innerHTML = '<div class="chart-empty"><div class="emoji">'+(libMissing?'📡':'📊')+'</div>'+msg+'</div>';
+}
+function restoreCanvas(box, canvasId){
+  if(!document.getElementById(canvasId)){
+    box.innerHTML = '<canvas id="'+canvasId+'"></canvas>';
+  }
+}
+
+/* ============================================================
+   JOURNEY VIEW
+   ============================================================ */
+function renderJourney(){
+  var sorted = sortedEntries();
+
+  document.getElementById('streak-number').textContent = computeStreak(sorted);
+
+  var daysLeft = daysBetween(todayStr(), DB.settings.appointmentDate);
+  var countdownEl = document.getElementById('countdown-number');
+  var countdownLabel = document.getElementById('countdown-label');
+  if(daysLeft>0){ countdownEl.textContent = daysLeft; countdownLabel.textContent = 'يوم حتى موعد الطبيب'; }
+  else if(daysLeft===0){ countdownEl.textContent = '🩺'; countdownLabel.textContent = 'موعدك اليوم!'; }
+  else { countdownEl.textContent = Math.abs(daysLeft); countdownLabel.textContent = 'يوم منذ الموعد'; }
+
+  if(!calMonthCursor){
+    var t = new Date();
+    calMonthCursor = { y:t.getFullYear(), m:t.getMonth() };
+  }
+  renderCalendar();
+  renderMilestones();
+}
+
+function renderCalendar(){
+  var dowRow = document.getElementById('cal-dow-row');
+  dowRow.innerHTML = WEEKDAYS_SHORT.map(function(d){ return '<div class="cal-dow">'+d+'</div>'; }).join('');
+
+  var y=calMonthCursor.y, m=calMonthCursor.m;
+  document.getElementById('cal-month-label').textContent = MONTHS_AR[m]+' '+y;
+
+  var firstDay = new Date(y,m,1).getDay();
+  var daysInMonth = new Date(y,m+1,0).getDate();
+  var todayD = todayStr();
+  var cells = [];
+  for(var i=0;i<firstDay;i++) cells.push('<div class="cal-cell empty"></div>');
+  for(var day=1; day<=daysInMonth; day++){
+    var dateStr = y+'-'+pad(m+1)+'-'+pad(day);
+    var entry = DB.entries[dateStr];
+    var cls = 'cal-cell';
+    if(dateStr===todayD) cls += ' today';
+    if(dateStr>todayD) cls += ' future';
+    if(entry){
+      cls += ' has-data ' + painBucketClass(entry.legPain);
+    }
+    cells.push('<div class="'+cls+'" data-date="'+dateStr+'">'+day+'</div>');
+  }
+  document.getElementById('cal-grid').innerHTML = cells.join('');
+  document.querySelectorAll('.cal-cell.has-data').forEach(function(c){
+    c.addEventListener('click', function(){ openDayDetail(c.getAttribute('data-date')); });
+  });
+
+  var isCurrentRealMonth = (y===new Date().getFullYear() && m===new Date().getMonth());
+  document.getElementById('cal-next').disabled = isCurrentRealMonth;
+  document.getElementById('cal-next').style.opacity = isCurrentRealMonth ? '.35' : '1';
+}
+function painBucketClass(pain){
+  if(pain<=2) return 'p1'; if(pain<=4) return 'p2'; if(pain<=6) return 'p3'; if(pain<=8) return 'p4'; return 'p5';
+}
+document.getElementById('cal-prev').addEventListener('click', function(){
+  calMonthCursor.m--; if(calMonthCursor.m<0){ calMonthCursor.m=11; calMonthCursor.y--; }
+  renderCalendar();
+});
+document.getElementById('cal-next').addEventListener('click', function(){
+  var isCurrentRealMonth = (calMonthCursor.y===new Date().getFullYear() && calMonthCursor.m===new Date().getMonth());
+  if(isCurrentRealMonth) return;
+  calMonthCursor.m++; if(calMonthCursor.m>11){ calMonthCursor.m=0; calMonthCursor.y++; }
+  renderCalendar();
+});
+
+function renderMilestones(){
+  var html = MILESTONE_DEFS.map(function(def){
+    var achieved = DB.milestones[def.key];
+    return '<div class="milestone-card'+(achieved?' done':'')+'">'+
+      '<div class="m-emoji">'+def.emoji+'</div>'+
+      '<div class="m-title">'+def.title+'</div>'+
+      (achieved ? '<div class="m-date num">'+formatShortDate(achieved.date)+'</div>' : '<div class="m-locked">لم يتحقق بعد</div>')+
+    '</div>';
+  }).join('');
+  document.getElementById('milestone-grid').innerHTML = html;
+}
+
+/* ============================================================
+   DAY DETAIL MODAL
+   ============================================================ */
+function openDayDetail(dateStr){
+  var entry = DB.entries[dateStr];
+  if(!entry) return;
+  document.getElementById('day-modal-title').textContent = formatDisplayDate(dateStr);
+  var score = computeDailyScore(entry);
+  var sMeta = SENSATION_META[entry.sensation], wMeta = WEAKNESS_META[entry.weakness],
+      slMeta = SLEEP_META[entry.sleepQuality], tMeta = TRIGGER_META[entry.trigger];
+  var html = '<div style="text-align:center; margin-bottom:1rem;">'+
+      '<div class="badge badge-neutral" style="font-size:.85rem; padding:.4rem .9rem;">درجة التعافي: '+score+'/100</div>'+
+    '</div>'+
+    '<div class="day-detail-grid">'+
+      snapItem('🚶','مسافة المشي', entry.walkingDistance+' م')+
+      snapItem('🔥','ألم الساق', entry.legPain+'/10')+
+      snapItem('🧍','مدة الوقوف', entry.standingDuration+' د')+
+      snapItem(slMeta.emoji,'جودة النوم', slMeta.ar)+
+      snapItem(entry.medication==='yes'?'💊':'🚫','الدواء', entry.medication==='yes'?'نعم':'لا')+
+      snapItem(sMeta.emoji,'الإحساس', sMeta.ar)+
+      snapItem('🦵','ضعف الساق', wMeta.ar)+
+      snapItem(tMeta.emoji,'المسبب', tMeta.ar)+
+    '</div>'+
+    (entry.note ? '<div class="snap-note" style="margin-top:.7rem;">📝 '+escapeHtml(entry.note)+'</div>' : '')+
+    (dateStr<=todayStr() ? '<button class="btn btn-secondary" id="btn-day-edit" style="margin-top:1rem;">✏️ تعديل هذا اليوم</button>' : '');
+  document.getElementById('day-modal-body').innerHTML = html;
+  var editBtn = document.getElementById('btn-day-edit');
+  if(editBtn){
+    editBtn.addEventListener('click', function(){
+      closeModal('modal-day');
+      currentFormDate = dateStr;
+      switchView('today');
+    });
+  }
+  openModal('modal-day');
+}
+
+/* ============================================================
+   REPORT VIEW
+   ============================================================ */
+function renderReport(){
+  var sorted = sortedEntries();
+  var emptyEl = document.getElementById('report-empty');
+  var contentEl = document.getElementById('report-content');
+  if(!sorted.length){ emptyEl.classList.remove('hidden'); contentEl.classList.add('hidden'); return; }
+  emptyEl.classList.add('hidden'); contentEl.classList.remove('hidden');
+
+  document.getElementById('rp-name').textContent = DB.settings.patientName || DEFAULT_NAME;
+  document.getElementById('rp-range').textContent = formatShortDate(sorted[0].date)+' – '+formatShortDate(sorted[sorted.length-1].date);
+  document.getElementById('rp-generated').textContent = formatShortDate(todayStr());
+
+  var weeksMap = groupByWeek(sorted);
+  var nums = Object.keys(weeksMap).map(Number).sort(function(a,b){return a-b;});
+  document.getElementById('rp-weekly-body').innerHTML = nums.map(function(n){
+    var es = weeksMap[n];
+    var avgPain = average(es.map(function(e){return e.legPain;})).toFixed(1);
+    var avgWalk = Math.round(average(es.map(function(e){return e.walkingDistance;})));
+    var avgStand = Math.round(average(es.map(function(e){return e.standingDuration;})));
+    var medYes = es.filter(function(e){return e.medication==='yes';}).length;
+    var adherence = Math.round((medYes/es.length)*100);
+    var score = weekAverageScore(es);
+    return '<tr><td>'+n+'</td><td class="num">'+avgPain+'</td><td class="num">'+avgWalk+'</td><td class="num">'+avgStand+'</td><td class="num">'+adherence+'%</td><td class="num">'+score+'</td></tr>';
+  }).join('');
+
+  var firstWeekScore = weekAverageScore(weeksMap[nums[0]]);
+  var lastWeekScore = weekAverageScore(weeksMap[nums[nums.length-1]]);
+  var improvePct = (nums.length>1 && firstWeekScore>0) ? Math.round(((lastWeekScore-firstWeekScore)/firstWeekScore)*100) : null;
+  var improveEl = document.getElementById('rp-improve-pct');
+  if(improvePct==null){ improveEl.textContent = '—'; improveEl.nextElementSibling.textContent = 'تحتاج لأكثر من أسبوع واحد لحساب نسبة التحسن'; }
+  else { improveEl.textContent = (improvePct>=0?'+':'')+improvePct+'%'; improveEl.style.color = improvePct>=0 ? 'var(--success-strong-text)' : 'var(--danger-strong-text)'; }
+
+  renderFrequencyBars('rp-sensation-bars', sorted, 'sensation', SENSATION_META, SENSATION_ORDER);
+  renderFrequencyBars('rp-trigger-bars', sorted, 'trigger', TRIGGER_META, TRIGGER_ORDER);
+
+  var allWarnings = computeWarnings(sorted);
+  var warnListEl = document.getElementById('rp-warnings-list');
+  if(allWarnings.length){
+    warnListEl.innerHTML = allWarnings.map(function(w){
+      return '<div class="warn-list-item"><span class="wdate num">'+formatShortDate(w.date)+'</span><span>'+w.icon+' <b>'+w.title+'</b> — '+w.desc+'</span></div>';
+    }).join('');
+  } else {
+    warnListEl.innerHTML = '<div class="all-clear">✅ لم تُسجَّل أي تنبيهات خلال هذه الفترة</div>';
+  }
+
+  renderTrendChart('rp-painChart', sorted, 'pain');
+  renderTrendChart('rp-walkChart', sorted, 'walk');
+  renderTrendChart('rp-standChart', sorted, 'stand');
+  renderTrendChart('rp-scoreChart', sorted, 'score');
+  renderAdherenceChart('rp-adherenceChart', weeksMap);
+}
+document.getElementById('btn-print').addEventListener('click', function(){ window.print(); });
+
+/* ============================================================
+   SETTINGS
+   ============================================================ */
+document.getElementById('btn-settings').addEventListener('click', function(){
+  document.getElementById('settings-name').value = DB.settings.patientName || DEFAULT_NAME;
+  document.getElementById('settings-appointment').value = DB.settings.appointmentDate || DEFAULT_APPOINTMENT;
+  document.getElementById('settings-startdate').value = DB.settings.startDate || '';
+  openModal('modal-settings');
+});
+document.getElementById('settings-name').addEventListener('change', function(e){
+  DB.settings.patientName = e.target.value.trim() || DEFAULT_NAME; saveDB();
+});
+document.getElementById('settings-appointment').addEventListener('change', function(e){
+  if(e.target.value){ DB.settings.appointmentDate = e.target.value; saveDB(); showToast('تم تحديث موعد الطبيب'); }
+});
+document.getElementById('settings-startdate').addEventListener('change', function(e){
+  if(e.target.value){ DB.settings.startDate = e.target.value; saveDB(); showToast('تم تحديث تاريخ بداية العلاج'); }
+});
+
+document.getElementById('btn-export').addEventListener('click', function(){
+  var blob = new Blob([JSON.stringify(DB, null, 2)], { type:'application/json' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = 'sciatic-recovery-backup-'+todayStr()+'.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('تم تصدير البيانات بنجاح ⬇️');
+});
+document.getElementById('btn-import-trigger').addEventListener('click', function(){
+  document.getElementById('input-import').click();
+});
+document.getElementById('input-import').addEventListener('change', function(e){
+  var file = e.target.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var parsed = JSON.parse(reader.result);
+      if(!parsed.entries) throw new Error('invalid');
+      askConfirm('استيراد البيانات', 'سيتم استبدال جميع البيانات الحالية بالبيانات المستوردة. هل تريد المتابعة؟').then(function(ok){
+        if(!ok) return;
+        DB = parsed;
+        DB.settings = Object.assign(defaultDB().settings, DB.settings||{});
+        DB.entries = DB.entries || {};
+        DB.milestones = recomputeMilestones(sortedEntries());
+        saveDB();
+        closeModal('modal-settings');
+        showToast('تم استيراد البيانات بنجاح ✓');
+        renderCurrentView();
+      });
+    }catch(err){
+      showToast('ملف غير صالح — تعذّر الاستيراد', 'err');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+});
+document.getElementById('btn-reset-data').addEventListener('click', function(){
+  askConfirm('حذف جميع البيانات', 'هل أنت متأكد؟ سيتم حذف جميع سجلات التتبع والإنجازات نهائياً. يُفضّل تصدير نسخة احتياطية أولاً.').then(function(ok){
+    if(!ok) return;
+    DB = defaultDB();
+    saveDB();
+    closeModal('modal-settings');
+    currentFormDate = null;
+    showToast('تم حذف جميع البيانات');
+    switchView('today');
+  });
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function init(){
+  DB = loadDB();
+  DB.milestones = recomputeMilestones(sortedEntries());
+  switchView('today');
+}
+init();
+
+})();
+</script>
+</body>
+</html>
